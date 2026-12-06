@@ -1,0 +1,404 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Proyecto RR Política de IA - UdeA v3</title>
+            </titleStmt>
+            <publicationStmt>
+                <p>Generado automáticamente por docx_a_tei_estructural.py</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Convertido desde un documento .docx</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <p><hi rend="bold">Comentarios generales:</hi></p>
+            <p><hi rend="bold">Estricto cumplimiento</hi></p>
+            <p><hi rend="bold">¿Qué queremos reglamentar?</hi><hi rend="bold"> ¿Cuál es el
+                    objetivo?</hi></p>
+            <p><hi rend="bold">Lineamientos, principios y reglas institucionales para el uso de las
+                    IA</hi></p>
+            <p><hi rend="bold">Banderas: </hi></p>
+            <list rend="unordered">
+                <item><hi rend="bold">Permitir el uso de las herramientas de IA</hi></item>
+                <item><hi rend="bold">Uso ético y responsable</hi><hi rend="bold"> </hi></item>
+                <item><hi rend="bold">P</hi><hi rend="bold">rotección de datos
+                    personales</hi></item>
+            </list>
+            <p><hi rend="bold">Dos formas de adoptar una normativa</hi></p>
+            <p><hi rend="bold">Consejo superior adopta una polí</hi><hi rend="bold">tica</hi></p>
+            <p><hi rend="bold">Rector la desarrolla</hi></p>
+            <p>_________________________________________</p>
+            <p><hi rend="bold">RESOLUCIÓN RECTORAL [número]</hi></p>
+            <p>[día] de [mes] de [año]</p>
+            <p><hi rend="bold">Por la cual se establecen los </hi><hi rend="bold"
+                    >lineamientos</hi><hi rend="bold"> para el uso ético y responsable de
+                    herramientas de inteligencia artificial en la Universidad de Antioquia </hi></p>
+            <p><hi rend="bold">EL RECTOR DE LA UNIVERSIDAD DE ANTIOQUIA</hi>, en uso de sus
+                atribuciones estatutarias y reglamentarias y</p>
+            <p><hi rend="bold">CONSIDERANDO QUE</hi></p>
+            <p>1. Mediante el Acuerdo Superior 484 del 27 de junio de 2023 se estableció la Política
+                Integral de las Tecnologías de la Información y las Comunicaciones (TIC) de la
+                Universidad de Antioquia. Su artículo 5 fija los objetivos para direccionar y
+                orientar las prácticas de operación de las TIC y orientar a la comunidad
+                universitaria mediante la reglamentación de la política, entre otros temas: los
+                riesgos de la tecnología de la información, la seguridad y privacidad de la
+                información y la seguridad digital en el tratamiento de datos personales.</p>
+            <p>2. El artículo 6 del Acuerdo Superior 484 de 2023 dispone que el Rector, apoyado en
+                la Dirección de Planeación y Desarrollo Institucional y en las demás instancias que
+                considere necesarias, definirá los lineamientos, métodos, instrumentos y
+                responsabilidades para la aplicación de la Política Integral de TIC y expedirá los
+                actos administrativos que desarrollen sus preceptos.</p>
+            <p>3. En cumplimiento de la Ley Estatutaria 1581 de 2012 que dicta las disposiciones
+                generales para la protección de datos personales, la Universidad adoptó el Manual de
+                Política de Tratamiento de Información y Protección de Datos Personales mediante la
+                Resolución Rectoral 38017 del 8 de noviembre de 2013 y fijó los criterios para su
+                aplicación en la Resolución Rectoral 39994 de 2015.</p>
+            <p>4. Mediante la Resolución Rectoral 52644 de 2025 se definieron las orientaciones y
+                lineamientos para la gestión de la seguridad y privacidad de la información en las
+                TIC de la Universidad.</p>
+            <p>5. El creciente uso de herramientas de inteligencia artificial generativa en la
+                docencia, la investigación, la extensión y la gestión administrativa, trae
+                oportunidades, pero también riesgos como: información falsa o imprecisa, sesgos,
+                exposición de datos personales e información institucional, afectación de la
+                propiedad intelectual y de la integridad académica, entre otros.</p>
+            <p> 6. En consecuencia, es necesario reglamentar el Acuerdo Superior 484 de 2023 en lo
+                relacionado con el uso de herramientas de inteligencia artificial.</p>
+            <p><hi rend="bold">RESUELVE</hi></p>
+            <div n="1">
+                <head><hi rend="bold">CAPÍTULO I. DISPOSICIONES GENERALES</hi></head>
+                <div n="2">
+                    <head><hi rend="bold">ARTÍCULO 1. Objeto. </hi></head>
+                    <p>Establecer los lineamientos para el uso ético, responsable, seguro y
+                        transparente de herramientas de inteligencia artificial en los procesos
+                        académicos, investigativos, de extensión y administrativos de la Universidad
+                        de Antioquia.</p>
+                </div>
+                <div n="3">
+                    <head><hi rend="bold">ARTÍCULO 2. Alcance y aplicación. </hi></head>
+                    <p>Los lineamientos de la presente resolución son aplicables y exigibles al uso
+                        de cualquier herramienta de inteligencia artificial, institucional,
+                        comercial o de uso abierto, cuando se emplee en actividades de la
+                        Universidad o con información de la Universidad, por parte de estudiantes,
+                        profesores, personal administrativo y egresados que actúen en nombre de la
+                        Universidad y/o personas que tengan un vínculo o relación académica,
+                        administrativa o contractual con la Institución.</p>
+                </div>
+                <div n="4">
+                    <head><hi rend="bold">ARTÍCULO </hi><hi rend="bold">3</hi><hi rend="bold">.
+                            </hi><hi rend="bold">Definiciones</hi><hi rend="bold">.</hi></head>
+                    <list rend="unordered">
+                        <item><hi rend="bold">Inteligencia artificial (IA):</hi> rae. Disciplina
+                            científica que se ocupa de crear programas informáticos que ejecutan
+                            operaciones comparables a las que realiza la mente humana, como el
+                            aprendizaje o el razonamiento lógico.</item>
+                        <item><hi rend="bold">Herramienta de IA:</hi> aplicación, plataforma,
+                            servicio en la nube, complemento o modelo que incorpora funciones de
+                            IA.</item>
+                        <item><hi rend="bold">Contenido sintético:</hi> texto, imagen, audio, video,
+                            código o dato producido por una herramienta de IA.</item>
+                        <item><hi rend="bold">Sesgo algorítmico:</hi> tendencia de un sistema de IA
+                            a producir resultados que discriminan o reproducen estereotipos frente a
+                            personas o grupos.</item>
+                        <item><hi rend="bold">Contenido manipulado (</hi><hi rend="bold"
+                                >deepfake</hi><hi rend="bold">):</hi> contenido creado o alterado
+                            con IA para atribuir a una persona real rostros, voces, palabras o actos
+                            que no le corresponden.</item>
+                    </list>
+                </div>
+                <div n="5">
+                    <head><hi rend="bold">ARTÍCULO 4. Principios</hi></head>
+                    <p>El uso de herramientas de IA en la Universidad se rige por los
+                        siguientes:</p>
+                    <list rend="unordered">
+                        <item><hi rend="bold">Dominio humano y responsabilidad</hi>. La IA apoya y
+                            no sustituye el juicio humano. Toda persona que use herramientas de IA
+                            es responsable de los resultados que incorpora en sus actividades y de
+                            las decisiones que toma a partir de ellas.</item>
+                        <item><hi rend="bold">Transparencia</hi>. El uso de IA en la producción
+                            académica, investigativa, de extensión y administrativa se comunica de
+                            manera clara y verificable.</item>
+                        <item><hi rend="bold">I</hi><hi rend="bold">ntegridad académica</hi>. El uso
+                            de IA es coherente con las normas que rigen la producción de
+                            conocimiento: honestidad, reconocimiento de fuentes y autoría
+                            humana.</item>
+                        <item><hi rend="bold">Privacidad y seguridad de la información</hi>. El uso
+                            de IA protege los datos personales y los activos de información de la
+                            Universidad, en su confidencialidad, integridad y disponibilidad.</item>
+                        <item><hi rend="bold">Ética</hi>. La IA no se usa para afectar la dignidad,
+                            los derechos o la reputación de las personas, la Universidad ni la
+                            sociedad en general.</item>
+                        <item><hi rend="bold">Pensamiento crítico</hi>. La IA se usa para
+                            fortalecer, no para reemplazar la creatividad, el análisis y las
+                            competencias propias de la formación universitaria.</item>
+                    </list>
+                </div>
+            </div>
+            <div n="6">
+                <head><hi rend="bold">CAPÍTULO II. LINEAMIENTOS GENERALES DE USO</hi></head>
+                <div n="7">
+                    <head><hi rend="bold">ARTÍCULO</hi><hi rend="bold"> 5</hi><hi rend="bold">.
+                            </hi><hi rend="bold">Deberes generales: </hi></head>
+                    <p>toda persona que use herramientas de IA en actividades de la Universidad está
+                        obligado a: </p>
+                    <list rend="unordered">
+                        <item>Configurar la herramienta de IA para que la información confidencial
+                            relacionada con los ejes misionales y de apoyo de la Universidad, no
+                            entrene su modelo base.</item>
+                        <item>Verificar la exactitud, pertinencia y vigencia de los resultados con
+                            fuentes confiables antes de incorporarlos en cualquier trabajo,
+                            documento o decisión. </item>
+                        <item>Mantener la supervisión humana sobre los resultados. No se podrá
+                            delegar en una herramienta de IA la decisión final en asuntos que
+                            afecten derechos de las personas, ni juicios de valor o dilemas
+                            éticos.</item>
+                        <item>Reportar a la División de Gestión Informática cualquier incidente de
+                            seguridad o exposición de información derivado del uso de herramientas
+                            de IA.</item>
+                    </list>
+                </div>
+                <div n="8">
+                    <head><hi rend="bold">ARTÍCULO </hi><hi rend="bold">6</hi><hi rend="bold">. Usos
+                            no permitidos</hi><hi rend="bold">:</hi></head>
+                    <p>6.1 Presentar como propio, sin declararlo, contenido sintético o un trabajo
+                        realizado de manera sustancial con IA.</p>
+                    <p>6.2 Fabricar o alterar datos, resultados, fuentes o referencias con IA.</p>
+                    <p>6.3 Crear, usar o difundir contenido manipulado (deepfakes) o voces clonadas
+                        de personas reales sin su consentimiento expreso, y suplantar la identidad
+                        de personas o de la Universidad.</p>
+                    <p>6.4 Producir o difundir con IA contenidos que atenten contra derechos
+                        fundamentales, inciten a actuaciones delictivas, difamatorias o violentas, o
+                        sean discriminatorios.</p>
+                    <p>6.5 Ingresar en herramientas de IA de uso abierto datos personales de
+                        terceros, datos sensibles, datos de menores de edad, información pública
+                        clasificada o reservada, o información crítica o confidencial de la
+                        Universidad.</p>
+                    <p>6.6 Usar herramientas de IA para inferir emociones, categorizar
+                        biométricamente a las personas o vigilar de forma generalizada a miembros de
+                        la comunidad universitaria.</p>
+                </div>
+                <div n="9">
+                    <head><hi rend="bold">ARTÍCULO 7. Transparencia y autoría</hi><hi rend="bold"
+                            >:</hi></head>
+                    <p>Todo uso de IA que incida en el contenido de un trabajo académico,
+                        investigativo, de extensión o de un documento institucional deberá
+                        declararse.</p>
+                    <p>Solo las personas naturales pueden ser autoras. Las herramientas de IA no
+                        podrán figurar como autoras ni coautoras de obras, publicaciones, trabajos
+                        académicos ni documentos institucionales.</p>
+                    <p>Quien presenta un trabajo realizado con apoyo de IA asume plena
+                        responsabilidad por su contenido, sus argumentos y sus conclusiones, y debe
+                        poder explicarlo y sustentarlo.</p>
+                </div>
+                <div n="10">
+                    <head><hi rend="bold">ARTÍCULO </hi><hi rend="bold">8</hi><hi rend="bold">.
+                            </hi><hi rend="bold">Propiedad intelectua</hi><hi rend="bold">l</hi><hi
+                            rend="bold">. </hi></head>
+                    <p>El uso de herramientas de IA se sujeta al Estatuto de Propiedad Intelectual
+                        de la Universidad, expedido mediante la Resolución Rectoral 49544 de 2022, y
+                        a la normativa nacional sobre derecho de autor y propiedad industrial.</p>
+                    <p>No se podrán cargar en herramientas de IA de uso abierto obras de terceros
+                        protegidas, trabajos de estudiantes, manuscritos inéditos, resultados de
+                        investigación no publicados, información susceptible de protección por
+                        propiedad industrial ni secretos empresariales, salvo autorización de su
+                        titular y uso de herramientas que garanticen su confidencialidad.</p>
+                </div>
+                <div n="11">
+                    <head><hi rend="bold">ARTÍCULO </hi><hi rend="bold">9</hi><hi rend="bold">.
+                            Privacidad y protección de datos personales. </hi></head>
+                    <p>El tratamiento de datos personales con herramientas de IA se sujeta a la Ley
+                        1581 de 2012, al Manual de Política de Tratamiento de Información y
+                        Protección de Datos Personales adoptado por la Resolución Rectoral 38017 de
+                        2013 y a la Resolución Rectoral 39994 de 2015. En consecuencia: Los datos
+                        personales, datos sensibles, la información crítica, confidencial o
+                        reservada, financiera, contractual, los datos de menores de edad requerirán
+                        autorización explícita y medidas de anonimización o seudonimización antes de
+                        cualquier tratamiento con IA, en los términos del numeral XI del Manual
+                        adoptado por la Resolución Rectoral 38017 de 2013.</p>
+                </div>
+            </div>
+            <div n="12">
+                <head><hi rend="bold">CAPÍTULO III. LINEAMIENTOS ESPECÍFICOS POR
+                    ESTAMENTO</hi></head>
+                <div n="13">
+                    <head><hi rend="bold">ARTÍCULO 10</hi><hi rend="bold">.</hi><hi rend="bold">
+                            Lineamientos para profesores. </hi></head>
+                    <p>Los profesores podrán usar herramientas de IA para planear cursos, preparar
+                        materiales y recursos educativos, diseñar actividades y apoyar tareas de
+                        gestión académica. Deberán:</p>
+                    <p>10.1 Informar a los estudiantes, preferiblemente por escrito en el programa
+                        del curso, las condiciones de uso de IA en cada actividad.</p>
+                    <p>10.2 Ser transparentes con los estudiantes sobre el uso que ellos mismos
+                        hacen de la IA en la preparación de contenidos y en la retroalimentación, y
+                        responder plenamente por esos contenidos.</p>
+                    <p>10.3 Verificar la precisión y la pertinencia pedagógica de los recursos
+                        producidos con IA y declarar su uso.</p>
+                    <p>10.4 Abstenerse de cargar en herramientas de IA de uso abierto los trabajos,
+                        datos o calificaciones de los estudiantes.</p>
+                    <p>10.5 Orientar a los estudiantes sobre el uso responsable de la IA y sus
+                        riesgos en su disciplina.</p>
+                </div>
+                <div n="14">
+                    <head><hi rend="bold">ARTÍCULO 1</hi><hi rend="bold">1</hi><hi rend="bold"
+                            >.</hi><hi rend="bold"> </hi><hi rend="bold">Lineamientos para
+                            investigadores. </hi></head>
+                    <p>Los investigadores podrán usar herramientas de IA para apoyar la revisión de
+                        literatura, la formulación de preguntas, el análisis de datos, la
+                        programación y la redacción, edición o traducción de textos. Deberán:</p>
+                    <p>11.1 Declarar el uso de IA en la metodología, los agradecimientos o la
+                        sección que exija el medio de publicación, y cumplir las políticas sobre IA
+                        de las revistas, editoriales y entidades financiadoras.</p>
+                    <p>11.2 Garantizar la validación humana de los datos, análisis y resultados
+                        obtenidos con IA, y documentar los procedimientos para su
+                        reproducibilidad.</p>
+                    <p>11.3 Proteger la confidencialidad de los datos de investigación y de los
+                        participantes. Los datos sensibles o identificables solo se procesarán
+                        conforme al protocolo aprobado por el comité de ética correspondiente, en el
+                        que se informará el uso de IA.</p>
+                    <p>11.4 Abstenerse de usar herramientas de IA de uso abierto para evaluar
+                        proyectos, manuscritos o informes recibidos en calidad de par evaluador o
+                        jurado, salvo autorización expresa de quien solicita la evaluación.</p>
+                    <p>11.5 Preservar el papel formativo de los estudiantes en los proyectos y no
+                        sustituir con IA las tareas de formación en investigación.</p>
+                </div>
+                <div n="15">
+                    <head><hi rend="bold">ARTÍCULO </hi><hi rend="bold">1</hi><hi rend="bold"
+                            >2</hi><hi rend="bold">.</hi><hi rend="bold"> </hi><hi rend="bold"
+                            >Lineamientos para el personal administrativo. </hi></head>
+                    <p>El personal administrativo podrá usar herramientas de IA para elaborar
+                        documentos y comunicaciones, resumir información, automatizar tareas
+                        repetitivas y analizar datos en entornos institucionales seguros.
+                        Deberá:</p>
+                    <p>12.1 Verificar toda la información producida con IA antes de su uso oficial.
+                        La responsabilidad sobre actos, conceptos, respuestas a peticiones y
+                        documentos institucionales es siempre de la persona que los suscribe.</p>
+                    <p>12.2 Informar a los usuarios cuando interactúen con un sistema automatizado o
+                        con un asistente basado en IA en los servicios de la Universidad.</p>
+                    <p>12.3 Implementar soluciones de IA en procesos o servicios institucionales
+                        solo con el aval y recomendaciones técnicas de la División de Gestión
+                        Informática y, cuando corresponda, de la División de Estrategia y
+                        Organización.</p>
+                </div>
+                <div n="16">
+                    <head><hi rend="bold">ARTÍCULO 13</hi><hi rend="bold">.</hi><hi rend="bold">
+                            Lineamientos para </hi><hi rend="bold">los estudiantes</hi><hi
+                            rend="bold">.</hi></head>
+                    <p> Los estudiantes podrán usar herramientas de IA como apoyo a su aprendizaje.
+                        Deberán:</p>
+                    <p>13.1 Atender las condiciones de uso de IA que el profesor establezca para
+                        cada actividad y, cuando no hayan sido informadas, consultarle antes de usar
+                        estas herramientas.</p>
+                    <p>13.2 Declarar el uso de IA en sus trabajos académicos, incluidos los
+                        colaborativos, con la herramienta y su versión, el propósito del uso y las
+                        partes del trabajo en que intervino.</p>
+                    <p>13.3 Citar el contenido generado con IA según el sistema de referenciación
+                        adoptado en el curso o programa.</p>
+                    <p>13.4 Verificar con fuentes confiables la información, los datos y las
+                        referencias obtenidos con IA antes de incorporarlos en sus trabajos.</p>
+                    <p>13.5 Asumir la autoría de sus trabajos y estar en capacidad de explicarlos y
+                        sustentarlos. No podrán entregar como propio un trabajo generado de manera
+                        sustancial con IA.</p>
+                    <p>13.6 Abstenerse de ingresar en herramientas de IA de uso abierto datos
+                        personales propios o de terceros, como compañeros, pacientes o
+                        participantes, y trabajos de otros estudiantes sin su autorización.</p>
+                    <p>13.7 Usar la IA para fortalecer su aprendizaje y su pensamiento crítico, sin
+                        sustituir con ella el esfuerzo propio de su formación.</p>
+                    <p>13.8 En los trabajos de grado y en los proyectos de investigación en que
+                        participen, declarar el uso de IA en la metodología y aplicar, además, los
+                        lineamientos del artículo 11.</p>
+                </div>
+            </div>
+            <div n="17">
+                <head><hi rend="bold">CAPÍTULO IV. GOBERNANZA</hi></head>
+                <div n="18">
+                    <head><hi rend="bold">ARTÍCULO 1</hi><hi rend="bold">4</hi><hi rend="bold">.
+                            Roles y responsabilidades. </hi></head>
+                    <p>Para la gobernanza de la IA en la Universidad se establecen los siguientes
+                        roles:</p>
+                    <p>14.1 <hi rend="bold">Rector:</hi> responsable de las orientaciones
+                        institucionales sobre el uso de la IA.</p>
+                    <p>14.2 <hi rend="bold">Comité de Transformación Digital:</hi> instancia asesora
+                        de la Rectoría, creada por la Resolución Rectoral 49548 de 2022, que
+                        recomienda, hace seguimiento y propone la actualización de estos
+                        lineamientos.</p>
+                    <p>14.3 <hi rend="bold">Dirección de Planeación y Desarrollo Institucional:</hi>
+                        articula la gestión de la IA con la Política Integral de TIC. </p>
+                    <p>14.4 <hi rend="bold">División de Gestión Informática:</hi> evalúa, autoriza y
+                        gestiona las herramientas de IA institucionales, administra el catálogo,
+                        define los controles de seguridad y atiende los incidentes. </p>
+                    <p>14.5 <hi rend="bold">Vicerrectorías de Docencia, Investigación y
+                            Extensión:</hi> orientan el uso de la IA en sus respectivos ejes
+                        misionales y promueven su apropiación, con el apoyo de Ude@ Educación
+                        Virtual en lo relacionado con la docencia.</p>
+                    <p>14.6 <hi rend="bold">Secretaría General:</hi> orienta el cumplimiento de la
+                        política de tratamiento de datos personales y, por medio de la División de
+                        Gestión Documental, la clasificación de la información.</p>
+                    <p>14.7 <hi rend="bold">Dirección Jurídica:</hi> asesora en propiedad
+                        intelectual, protección de datos y cláusulas contractuales con proveedores
+                        de IA.</p>
+                    <p>14.8 <hi rend="bold">Dirección de Comunicaciones:</hi> apoya la divulgación
+                        de estos lineamientos.</p>
+                    <p>14.9 <hi rend="bold">Oficina de Auditoría Institucional:</hi> evalúa de
+                        manera independiente la aplicación de estos lineamientos.</p>
+                    <p>14.10 <hi rend="bold">Unidades académicas y administrativas:</hi> aplican
+                        estos lineamientos y pueden expedir lineamientos complementarios conforme al
+                        artículo 15 de la presente resolución.</p>
+                </div>
+                <div n="19">
+                    <head><hi rend="bold">ARTÍCULO </hi><hi rend="bold">1</hi><hi rend="bold"
+                            >5</hi><hi rend="bold">. Lineamientos complementarios.</hi></head>
+                    <p> Las unidades académicas y administrativas podrán expedir lineamientos
+                        complementarios para su ámbito siempre que sean coherentes con la presente
+                        resolución.</p>
+                </div>
+            </div>
+            <div n="20">
+                <head><hi rend="bold">CAPÍTULO V. FORMACIÓN Y DISPOSICIONES FINALES</hi></head>
+                <div n="21">
+                    <head><hi rend="bold">ARTÍCULO </hi><hi rend="bold">1</hi><hi rend="bold"
+                            >6</hi><hi rend="bold">. Manual de uso.</hi></head>
+                    <p> La Dirección de Planeación y Desarrollo Institucional expedirá un manual de
+                        uso de la IA.</p>
+                </div>
+                <div n="22">
+                    <head><hi rend="bold">ARTÍCULO 1</hi><hi rend="bold">7</hi><hi rend="bold">.
+                            </hi><hi rend="bold">Formación. </hi></head>
+                    <p>La Dirección de Planeación y Desarrollo Institucional coordinará con la
+                        Vicerrectoría de Docencia, Ude@ Educación Virtual y la División de Talento
+                        Humano acciones de formación continua en el uso ético, crítico y seguro de
+                        la IA para estudiantes, profesores, investigadores y personal
+                        administrativo.</p>
+                </div>
+                <div n="23">
+                    <head><hi rend="bold">ARTÍCULO </hi><hi rend="bold">1</hi><hi rend="bold"
+                            >8</hi><hi rend="bold">. Responsabilidades. </hi></head>
+                    <p>Cada persona responderá legal y/o disciplinariamente ante las autoridades
+                        competentes cuando se compruebe el uso irregular de herramientas de IA,
+                        entendido como la actuación contraria a los lineamientos de la presente
+                        resolución. Los casos se tramitarán conforme a los reglamentos
+                        estudiantiles, al estatuto profesoral, al régimen disciplinario aplicable y
+                        a la normativa institucional vigente.</p>
+                    <p>El resultado de un detector de contenido generado con IA no constituirá, por
+                        sí solo, prueba suficiente de un uso irregular. En todo caso se garantizará
+                        el debido proceso.</p>
+                </div>
+                <div n="24">
+                    <head><hi rend="bold">ARTÍCULO </hi><hi rend="bold">1</hi><hi rend="bold"
+                            >9</hi><hi rend="bold">. Vigencia. </hi></head>
+                    <p>La presente resolución rige a partir de la fecha de su expedición y
+                        publicación y deroga las disposiciones que le sean contrarias.</p>
+                    <table>
+                        <row>
+                            <cell>LUQUEGI GIL NEIRA Rector</cell>
+                            <cell>LINA CLAUDIA ADARVE CALLE Secretaria General</cell>
+                        </row>
+                    </table>
+                    <p/>
+                </div>
+            </div>
+        </body>
+    </text>
+</TEI>

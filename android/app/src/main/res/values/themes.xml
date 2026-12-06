@@ -1,0 +1,9 @@
+<resources>
+    <!-- Activity a secas con tema Material, sin AppCompat: menos artefactos
+         que bajar y un paquete más liviano. -->
+    <style name="Theme.FrutosDigital" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

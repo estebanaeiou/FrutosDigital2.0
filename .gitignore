@@ -1,0 +1,2 @@
+# Artefactos de sesión de Claude Code: no aportan al proyecto y cambian en cada sesión.
+.claude/*.lock

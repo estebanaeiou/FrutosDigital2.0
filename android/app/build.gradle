@@ -1,0 +1,50 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android" version "1.9.24"
+}
+
+android {
+    namespace "com.frutosdigital.edicion"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.frutosdigital.edicion"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    // El sitio completo (index.html, frutos.css, frutos.js, fuentes, facsímiles,
+    // manifest.webmanifest y sw.js) vive en src/main/assets/frutos/ y se sirve
+    // por WebViewAssetLoader bajo un origen https reservado: file:// no da un
+    // contexto seguro y rompe el service worker y buena parte del sitio.
+    androidResources {
+        // Los .webp de los facsímiles y el .csv de procedencia se copian tal cual.
+        noCompress += ["webp", "woff2"]
+    }
+}
+
+dependencies {
+    // Base de plataforma (ComponentActivity, WindowInsetsCompat): no es la
+    // "dependencia" funcional del proyecto, es el mínimo de cualquier app
+    // moderna sin AppCompat. La dependencia real, la que hace el trabajo,
+    // es androidx.webkit: WebViewAssetLoader y el control del service worker.
+    implementation "androidx.core:core-ktx:1.13.1"
+    implementation "androidx.activity:activity-ktx:1.9.1"
+    implementation "androidx.webkit:webkit:1.11.0"
+}

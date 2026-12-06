@@ -1,0 +1,128 @@
+FRUTOS DE MI TIERRA
+Edición crítico-genética digital · Interfaz renovada
+
+ABRIR LA EDICIÓN
+1. Extrae por completo el archivo ZIP.
+2. Abre index.html con tu navegador.
+3. Mantén juntos index.html, frutos.css, frutos.js, manifest.webmanifest,
+   sw.js y las carpetas fonts, icono y facsimiles.
+
+El texto, las notas, las variantes, el glosario, las imágenes locales y el
+buscador funcionan sin conexión. Los enlaces a fuentes externas sí necesitan
+Internet. No necesitas instalar programas para leer la edición.
+
+INSTALAR LA EDICIÓN (PWA) Y APP DE ANDROID
+Si abres la edición desde un servidor (http/https, no directamente el
+archivo), el navegador puede instalarla como aplicación: en Chrome/Edge de
+escritorio, el icono de instalar en la barra de direcciones; en el celular,
+"Agregar a pantalla de inicio". Una vez instalada, precarga los 444 archivos
+de la edición (texto, fuentes y los 430 facsímiles) y funciona sin conexión
+igual que abriendo el HTML localmente. Si cambias el XML, el XSL, el CSS o
+el JS, ejecuta Actualizar-SW.ps1 (con -Android para sincronizar también la
+carcasa) para que la versión instalada se actualice sola en el próximo uso;
+si no, queda sirviendo la copia anterior.
+La carpeta android/ trae además un proyecto de Android (carcasa WebView)
+listo para abrir en Android Studio y compilar; instrucciones completas en
+android/COMO_COMPILAR.md.
+
+LEER Y CONSULTAR
+- El índice permite filtrar los 30 capítulos por número o título.
+- Lectura ofrece una columna amplia. Texto + facsímil acompaña el texto con
+  la imagen de la página. En pantallas pequeñas muestra miniaturas por página.
+- En el capítulo II puedes alternar entre el impreso A y las hojas M
+  correspondientes. Cada hoja conserva su identificación original.
+- Haz clic en una imagen para ampliarla. Puedes aumentar, reducir, ajustar
+  y arrastrar la imagen ampliada con el ratón; en móvil, desplazarla al tacto.
+- Haz clic en los números de nota, variantes o términos para consultarlos
+  sin abandonar la lectura. Escape cierra la consulta.
+- Cuando una palabra tiene varias anotaciones, el pequeño rombo permite
+  consultar la variante y la g elevada permite consultar el glosario.
+  También puedes recorrer los controles con Tab y activarlos con Enter.
+  Al pasar el ratón por estos controles aparece una explicación breve; en
+  pantalla táctil no aparece (no hay "pasar el ratón" en el celular), pero
+  el toque abre igual la consulta completa.
+- Buscar (Ctrl+K o Cmd+K) encuentra palabras y expresiones sin exigir tildes.
+  Incluye el texto, las notas, el aparato, el glosario y los textos editoriales.
+- Aa permite cambiar el tamaño de letra, elegir Papel/Claro/Noche e imprimir
+  el capítulo actual. Los botones Notas y Variantes controlan sus marcas.
+- El texto de lectura y los títulos usan ahora Garamond (EB Garamond, de
+  fuente libre) en vez de Georgia, como ensayo tipográfico. Se hospeda en
+  fonts/ dentro de la misma carpeta, sin depender de Internet. Para volver
+  a Georgia, en frutos.css cambia la variable --serif por
+  Georgia,'Times New Roman',serif.
+- El aparato crítico (variantes por testimonio) se muestra ahora como una
+  lista de filas, una por testimonio (A, B, C…), en vez de un solo párrafo
+  corrido separado por barras.
+- La paleta de color de la interfaz cambió al vino/dorado/marrón de la
+  presentación de la defensa (DEFENSA TESIS.pptx): antes era papel/marrón/
+  oliva. Es un solo bloque de variables en frutos.css (--paper, --ink,
+  --accent, --accent-soft, --olive, --muted, --line); revertirla es
+  reemplazar esos valores. El dorado de la presentación se oscureció un poco
+  respecto al de las diapositivas (de #c4923a a #8f6a26) porque, usado como
+  texto sobre el fondo casi blanco de la lectura, no alcanzaba el contraste
+  mínimo de accesibilidad (AA); sobre fondos oscuros el dorado original sí
+  se conserva.
+- "Sobre esta edición" incluye ahora "Contexto doctoral y publicaciones":
+  dirección de tesis, proyecto CODI, metodología (ecdótica hispánica +
+  paradigma digital) y las publicaciones y el DOI en Zenodo, tomados de
+  DEFENSA TESIS.pptx.
+- La edición recuerda la última página y las preferencias en este navegador
+  cuando el almacenamiento local está disponible.
+
+ACTUALIZAR EL TEXTO
+La fuente maestra es FrutosDigital_facs_M.xml. Se entrega intacta.
+frutos.xsl organiza la edición; frutos.css define su apariencia; frutos.js
+aporta las consultas y la navegación.
+
+ODD/FrutosDigital_ODD.xml documenta en TEI el esquema de codificación de la
+fuente (qué significa cada elemento y atributo, y qué reglas de integridad
+debe cumplir): aparato crítico, notas, glosario, tabla de contenido,
+testigos y facsímiles. Está pensado para que cualquier persona que continúe
+el proyecto —incluso sin haber participado en las decisiones editoriales
+previas— entienda el XML leyendo ese archivo. El XML fuente referencia un
+esquema Relax NG compilado (frutos-digital.rng) que este ODD documenta pero
+no compila: hacerlo requiere las hojas de estilo TEI (Roma o similar, con
+Saxon), no disponibles en el entorno donde se preparó esta revisión.
+
+Después de editar el XML o el XSL, ejecuta Regenerar.ps1 en Windows
+(clic derecho, Ejecutar con PowerShell). Se actualizará index.html.
+Cambiar solo CSS o JavaScript no requiere regenerar el HTML: basta recargar.
+La regeneración usa las herramientas XML de Windows y no descarga software.
+
+CONSERVACIÓN Y COMPROBACIONES
+Se comparó el HTML con el XML y se verificaron:
+30 capítulos; 51 secciones; 2409 párrafos del texto completos y en orden;
+803 notas; 861 entradas críticas; 339 entradas de glosario;
+71 referencias bibliográficas; 430 facsímiles locales declarados.
+Se comprobaron las correspondencias de las 15 hojas enlazadas del manuscrito,
+las rutas de las imágenes, la integridad del XML y la regeneración en Windows.
+Se comprobó la sintaxis de JavaScript. No se hizo una prueba interactiva
+completa en distintos navegadores o dispositivos.
+
+Se conserva también M_f03b.webp y el registro procedencia.csv, aunque ya no
+se listan en Sobre esta edición: se quitó la sección "Material pendiente de
+integración" (las nueve referencias externas a imágenes pendientes) de la
+presentación. Siguen en el XML fuente, que no se modificó.
+
+INCIDENCIAS EDITORIALES DEL ORIGINAL
+Las notas note252 y note456 no tienen entrada. Hay 27 llamadas a 25 términos
+del glosario sin definición en la fuente; desde esta revisión ya no se
+muestran como enlace de glosario en el texto (queda solo la palabra, sin
+marca ni consulta) para no llevar a una entrada inexistente. El XML fuente
+no se modificó: la información sigue toda ahí, solo cambió qué se ofrece
+como enlace en la presentación.
+Se resuelven en la presentación tres referencias con diferencias de
+mayúsculas (Golibar, Disvariando, Majesta) —esas sí muestran su entrada
+normalmente— y los retornos que pueden enlazarse de forma inequívoca con sus
+llamadas. Se conserva la llamada de nota446 en el encabezado del capítulo XI.
+La nota22 y app1 no tienen llamada en el texto fuente; sus entradas se
+mantienen disponibles. El manuscrito M continúa identificado como capa
+facsimilar pendiente de transcripción y colación.
+
+CRÉDITOS DE LA FUENTE
+Tomás Carrasquilla, autor.
+Juan Esteban Hincapié Atehortúa, editor crítico.
+Universidad de Antioquia, Medellín, 2025.
+Licencia declarada: Creative Commons Atribución 4.0 Internacional.
+
+Los archivos originales de tu carpeta de trabajo no se modificaron.
