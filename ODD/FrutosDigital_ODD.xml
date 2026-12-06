@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0"
+  xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:lang="es">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>ODD de FrutosDigital</title>
+        <author xml:id="ed-JEHA">Juan Esteban Hincapié Atehortúa</author>
+        <respStmt>
+          <resp>Especificación documental y de validación TEI</resp>
+          <name>FrutosDigital</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>ODD preparado para la edición crítico-genética digital de <hi rend="italic">Frutos de mi
+            tierra</hi>, de Tomás Carrasquilla. No se distribuye por separado: vive junto a la
+          fuente que documenta, en el mismo repositorio.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Este archivo formaliza, en ODD (TEI P5, módulo <ref target="https://tei-c.org/release/doc/tei-p5-doc/en/html/USE.html">tagdocs</ref>),
+          el esquema de codificación realizado en la instancia XML maestra del proyecto,
+          <ref target="../FrutosDigital_facs_M.xml">FrutosDigital_facs_M.xml</ref>: aparato crítico
+          externo, notas explicativas, glosario dialectal y capa facsimilar (impreso de 1896 y
+          manuscrito autógrafo M), todos enlazados por identificadores estables y punteros
+          explícitos con <att>xml:id</att> / <att>corresp</att> / <att>target</att>.</p>
+        <p>No documenta la transformación a HTML (<ref target="../frutos.xsl">frutos.xsl</ref>) ni
+          la interfaz de lectura (<ref target="../frutos.css">frutos.css</ref>,
+          <ref target="../frutos.js">frutos.js</ref>): esas capas se describen en
+          <ref target="../LEEME.txt">LEEME.txt</ref>. Este ODD documenta solo el nivel de
+          codificación de la fuente TEI — es el archivo que responde "¿qué significa cada elemento
+          y atributo en este XML, y qué reglas debe cumplir?" para cualquiera que continúe el
+          proyecto sin haber participado en las decisiones editoriales previas.</p>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p>La presente personalización TEI documenta el método híbrido de codificación del aparato
+          crítico en FrutosDigital: <gi>seg</gi> de segmentación paralela externa. El texto base
+          permanece continuo en <gi>body</gi>; el aparato se concentra en <gi>back</gi> dentro de
+          <gi>listApp</gi>; y la relación entre locus textual y entrada crítica se resuelve por
+          medio de <att>xml:id</att> y <att>corresp</att>, en ambas direcciones. El mismo patrón de
+          enlace bidireccional se repite para notas explicativas (<gi>ref</gi> → <gi>note</gi> →
+          <gi>ref</gi>), glosario (<gi>term</gi> → <gi>item</gi>) y facsímiles
+          (<gi>pb</gi>/@facs → <gi>graphic</gi>).</p>
+      </projectDesc>
+      <editorialDecl>
+        <p>La personalización restringe valores de atributos usados por el proyecto, documenta el
+          carácter híbrido de <gi>variantEncoding</gi> como <val>other</val> con aparato externo, y
+          añade reglas de integridad referencial para aparato, notas, glosario, tabla de
+          contenido, testigos y facsímiles — incluida la capa manuscrita M, que se codifica como
+          facsímil sin entrada todavía en el aparato crítico (transcripción y colación
+          pendientes).</p>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="es">Español</language>
+      </langUsage>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-04-21">Creación del ODD de FrutosDigital: aparato crítico, notas,
+        glosario, tabla de contenido y testigos.</change>
+      <change when="2026-09-06" who="#claude-sonnet-5">Se agrega la documentación de la capa
+        facsimilar (<gi>facsimile</gi>, <gi>graphic</gi>, <gi>pb</gi>/@facs) — impreso de 1896,
+        manuscrito autógrafo M y facsímiles pendientes de integración — que la versión anterior no
+        cubría. Se mueve el archivo a <ident>ODD/FrutosDigital_ODD.xml</ident> dentro del
+        repositorio del proyecto, como documentación técnica de continuidad: para que cualquier
+        persona que retome este trabajo, con o sin el contexto de una conversación previa, pueda
+        entender el esquema de codificación leyendo este archivo.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <schemaSpec ident="frutos" docLang="es" start="TEI">
+        <desc>Esquema ODD para la edición crítico-genética digital FrutosDigital. Documenta el
+          esquema realmente usado en <ref target="../FrutosDigital_facs_M.xml">FrutosDigital_facs_M.xml</ref>;
+          cada regla de este archivo fue verificada contra esa fuente, no copiada de una plantilla
+          genérica.</desc>
+        <moduleRef key="core"/>
+        <moduleRef key="tei"/>
+        <moduleRef key="header"/>
+        <moduleRef key="textstructure"/>
+        <moduleRef key="linking"/>
+        <moduleRef key="textcrit"/>
+        <moduleRef key="dictionaries"/>
+        <moduleRef key="figures"/>
+        <moduleRef key="tagdocs"/>
+
+        <elementSpec ident="div" mode="change">
+          <desc>Divisiones estructurales del proyecto: tabla de contenido, capítulos, secciones,
+            notas, aparato, glosario y bibliografía.</desc>
+          <attList>
+            <attDef ident="type" mode="replace" usage="opt">
+              <desc>Valores controlados en FrutosDigital.</desc>
+              <valList type="closed">
+                <valItem ident="tableOfContents"/>
+                <valItem ident="chap"/>
+                <valItem ident="sec"/>
+                <valItem ident="glossary"/>
+                <valItem ident="bibliography"/>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="list" mode="change">
+          <desc>Listas controladas para tabla de contenido y glosario.</desc>
+          <attList>
+            <attDef ident="type" mode="replace" usage="opt">
+              <valList type="closed">
+                <valItem ident="contents"/>
+                <valItem ident="glossary"/>
+              </valList>
+            </attDef>
+            <attDef ident="subtype" mode="change" usage="opt">
+              <desc>En el glosario se utiliza la subtipificación dialectal: recoge el habla
+                antioqueña rural representada en la novela (voseo, aféresis, apócope, etc.), no
+                terminología técnica.</desc>
+              <valList type="closed">
+                <valItem ident="dialectal"/>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="head" mode="change">
+          <desc>Niveles de encabezado utilizados para capítulos y secciones internas.</desc>
+          <attList>
+            <attDef ident="type" mode="replace" usage="opt">
+              <valList type="closed">
+                <valItem ident="level2">
+                  <desc>Título de capítulo. En el texto va precedido del número romano seguido de
+                    dos puntos; la presentación HTML descarta ese prefijo numérico y lo repone por
+                    su cuenta.</desc>
+                </valItem>
+                <valItem ident="level3">
+                  <desc>Título de sección interna de capítulo.</desc>
+                </valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="hi" mode="change">
+          <desc>Valores de <att>rend</att> empleados en la marcación tipográfica del texto y de la
+            documentación interna del archivo.</desc>
+          <attList>
+            <attDef ident="rend" mode="replace" usage="opt">
+              <valList type="closed">
+                <valItem ident="italic"/>
+                <valItem ident="bold"/>
+                <valItem ident="ul"/>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="variantEncoding" mode="change">
+          <desc>Declara el método de codificación de variantes del proyecto entero. Debe aparecer
+            una sola vez, en <gi>encodingDesc</gi>.</desc>
+          <attList>
+            <attDef ident="method" mode="replace" usage="req">
+              <valList type="closed">
+                <valItem ident="other">
+                  <desc>Segmentación paralela externa por punteros: no es ninguno de los métodos
+                    estándar de TEI (<val>parallel-segmentation</val>, <val>double-end-point-attachment</val>,
+                    etc.), sino un esquema propio de enlace bidireccional <gi>seg</gi> ↔
+                    <gi>app</gi>.</desc>
+                </valItem>
+              </valList>
+            </attDef>
+            <attDef ident="location" mode="replace" usage="req">
+              <valList type="closed">
+                <valItem ident="external">
+                  <desc>El aparato crítico vive fuera del texto base, en <gi>back</gi> — no
+                    intercalado dentro de <gi>body</gi> como marcación en línea.</desc>
+                </valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="seg" mode="change">
+          <desc>Marca el locus mínimo de variación en el texto base y lo enlaza con una entrada del
+            aparato. La extensión de <gi>seg</gi> la determina el lugar de variación entre
+            testimonios, no un criterio lingüístico: puede ser una palabra, una locución, un signo
+            de puntuación o un espacio.</desc>
+          <attList>
+            <attDef ident="type" mode="replace" usage="req">
+              <valList type="closed">
+                <valItem ident="app"/>
+              </valList>
+            </attDef>
+            <attDef ident="corresp" mode="change" usage="req">
+              <desc>Apunta a la entrada correspondiente del aparato crítico en <gi>back</gi>
+                (<val>#appN</val>).</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="app" mode="change">
+          <desc>Entrada del aparato crítico externo, enlazada de vuelta con el segmento textual que
+            la origina. Clasifica cada variante según una taxonomía cuatripartita ampliada con
+            combinaciones observadas en el cotejo real (una variante puede ser a la vez, por
+            ejemplo, ortográfica y tipográfica).</desc>
+          <attList>
+            <attDef ident="type" mode="replace" usage="req">
+              <valList type="closed">
+                <valItem ident="orthographic">
+                  <desc>Diferencias gráficas sin cambio fonológico.</desc>
+                </valItem>
+                <valItem ident="morphological">
+                  <desc>Diferencias de morfología flexiva.</desc>
+                </valItem>
+                <valItem ident="syntactic">
+                  <desc>Diferencias de categoría gramatical o función oracional.</desc>
+                </valItem>
+                <valItem ident="semantic">
+                  <desc>Diferencias de significado léxico entre formas de la misma categoría.</desc>
+                </valItem>
+                <valItem ident="typographic">
+                  <desc>Diferencias tipográficas: puntuación, mayúsculas.</desc>
+                </valItem>
+                <valItem ident="pragmatic">
+                  <desc>Diferencias de nivel de registro o variación diatópica.</desc>
+                </valItem>
+                <valItem ident="orthographic/typographic"/>
+                <valItem ident="pragmatic/orthographic"/>
+                <valItem ident="typhographic/semantic"/>
+                <valItem ident="orthographic/morphological"/>
+                <valItem ident="orthographic/syntactic"/>
+                <valItem ident="orthographic/pragmatic"/>
+                <valItem ident="morphological/orthographic"/>
+                <valItem ident="morphological/typographic"/>
+                <valItem ident="syntactic/pragmatic"/>
+              </valList>
+            </attDef>
+            <attDef ident="corresp" mode="change" usage="req">
+              <desc>Devuelve el vínculo al <gi>seg</gi> del texto base marcado como locus
+                crítico.</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="lem" mode="change">
+          <desc>Lectura del testimonio base dentro de una entrada de aparato.</desc>
+          <attList>
+            <attDef ident="wit" mode="change" usage="opt">
+              <desc>Testimonio(s) que avalan la lectura base. En la práctica no siempre está
+                presente: cuando el texto establecido coincide con todos los testimonios cotejados,
+                <gi>lem</gi> puede quedar sin @wit y el conjunto completo de lecturas se documenta
+                solo en los <gi>rdg</gi>.</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="rdg" mode="change">
+          <desc>Lectura de un testimonio distinto del texto base, dentro de una entrada de
+            aparato.</desc>
+          <attList>
+            <attDef ident="wit" mode="change" usage="req">
+              <desc>Testimonio(s) que registran esta lectura (<val>#A</val>, <val>#B</val>… o
+                varios separados por espacio). Debe corresponder a un <gi>witness</gi> declarado en
+                <gi>listWit</gi>.</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="ref" mode="change">
+          <desc>Se usa tanto para la tabla de contenido (<att>target</att> a un capítulo) como para
+            las llamadas de nota explicativa en el cuerpo del texto (<att>target</att> a una
+            <gi>note</gi> en <gi>back</gi>). Las llamadas de nota llevan además <att>xml:id</att>
+            con el patrón <val>n_noteN</val> y <att>n</att> con el número visible en el texto.</desc>
+          <attList>
+            <attDef ident="target" mode="change" usage="req">
+              <desc>Debe apuntar a un destino interno válido: una división (tabla de contenido) o
+                una <gi>note</gi> (llamada de nota).</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="term" mode="change">
+          <desc>Dos usos distintos según el contexto. Dentro del cuerpo del texto, marca una
+            palabra o expresión dialectal con <att>corresp</att> hacia su entrada en el glosario.
+            Dentro de una entrada de glosario (<gi>item</gi> en <gi>back</gi>), lleva en cambio
+            <att>xml:id</att> — es el destino, no el origen, del enlace.</desc>
+          <attList>
+            <attDef ident="corresp" mode="change" usage="opt">
+              <desc>Solo en el cuerpo del texto. Apunta a un <gi>term</gi> con el mismo
+                <att>xml:id</att> dentro de una entrada de glosario. No toda ocurrencia dialectal
+                lleva este atributo: la marcación del glosario cubre una selección editorial, no
+                cada palabra dialectal del texto.</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="item" mode="change">
+          <desc>Fuera del glosario, ítem de la tabla de contenido (contiene un <gi>ref</gi>).
+            Dentro de la lista de glosario, entrada léxica: contiene exactamente un <gi>term</gi>
+            con <att>xml:id</att> y un <gi>gloss</gi> con la definición.</desc>
+        </elementSpec>
+
+        <elementSpec ident="note" mode="change">
+          <desc>Entrada de nota explicativa en <gi>back</gi>, dentro de la división identificada
+            como <val>notes</val>. Lleva <att>xml:id</att> con el patrón <val>noteN</val>,
+            <att>n</att> con el número visible y <att>target</att> de vuelta hacia la llamada
+            (<gi>ref</gi>) que la origina en el cuerpo.</desc>
+          <attList>
+            <attDef ident="target" mode="change" usage="opt">
+              <desc>Vínculo de retorno hacia la llamada de nota en el cuerpo (<val>#n_noteN</val>).
+                Puede faltar en notas que no tienen llamada en la fuente (entradas conservadas para
+                revisión editorial, documentadas como tales en la edición publicada).</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="facsimile" mode="change">
+          <desc>Agrupa las imágenes de un testimonio digitalizado. El proyecto declara tres:
+            <val>facs_A</val> (impreso de 1896, 430 páginas), <val>facs_M</val> (manuscrito
+            autógrafo, quince hojas del capítulo II más dos sin ubicar) y <val>facs_pendiente</val>
+            (referencias a imágenes externas, sin <gi>graphic</gi> propio y sin @corresp — su
+            consulta requiere conexión y no se ofrecen empaquetadas con la edición).</desc>
+          <attList>
+            <attDef ident="corresp" mode="change" usage="opt">
+              <desc>Apunta al <gi>witness</gi> en <gi>listWit</gi> que representa este
+                testimonio digitalizado (<val>#A</val>, <val>#M</val>). Ausente en
+                <val>facs_pendiente</val>, que no corresponde a un testimonio cotejado.</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="graphic" mode="change">
+          <desc>Una imagen de página o de hoja dentro de un <gi>facsimile</gi>. En
+            <val>facs_A</val>, el <att>xml:id</att> sigue el patrón <val>A_pNNN</val>; en
+            <val>facs_M</val>, <val>fNN</val> para las quince hojas enlazadas al capítulo II y
+            <val>sNN</val> para las dos hojas sin ubicación textual determinada.</desc>
+          <attList>
+            <attDef ident="xml:id" mode="change" usage="req">
+              <desc>Identificador estable de la imagen; es el destino del enlace desde
+                <gi>pb</gi>/@facs.</desc>
+            </attDef>
+            <attDef ident="url" mode="change" usage="req">
+              <desc>Ruta relativa al archivo de imagen dentro de <ident>facsimiles/</ident>, en
+                formato WebP.</desc>
+            </attDef>
+            <attDef ident="n" mode="change" usage="req">
+              <desc>Número de página o identificador de hoja, tal como se muestra en la
+                edición.</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="pb" mode="change">
+          <desc>Marca dónde empieza una página del testimonio impreso (<att>ed="A"</att>) o una
+            hoja del manuscrito (<att>ed="M"</att>) dentro del flujo continuo del texto base. El
+            manuscrito M se codifica únicamente como capa facsimilar: sus <gi>pb</gi> no participan
+            todavía del aparato crítico — transcripción y colación pendientes — y por eso
+            <val>ed="M"</val> no requiere <gi>p</gi> nuevos asociados, a diferencia de
+            <val>ed="A"</val>, que sí abre el párrafo correspondiente del texto base.</desc>
+          <attList>
+            <attDef ident="ed" mode="change" usage="req">
+              <valList type="closed">
+                <valItem ident="A"/>
+                <valItem ident="M"/>
+              </valList>
+            </attDef>
+            <attDef ident="facs" mode="change" usage="req">
+              <desc>Apunta al <gi>graphic</gi> que reproduce esta página o esta hoja
+                (<val>#A_pNNN</val>, <val>#fNN</val>, <val>#sNN</val>).</desc>
+            </attDef>
+            <attDef ident="n" mode="change" usage="req">
+              <desc>Número de página del impreso, o identificador de hoja del manuscrito.</desc>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <constraintSpec ident="frutos_integridad_global" scheme="schematron">
+          <desc>Reglas de integridad referencial para aparato, notas, glosario, tabla de contenido,
+            testigos y facsímiles. Cada regla fue contrastada contra la instancia real del
+            proyecto, no supuesta de memoria. Dos reglas fallan hoy a propósito, porque documentan
+            incidencias reales del original ya catalogadas en LEEME.txt y que la edición no
+            corrige en la fuente: la regla sobre <gi>ref</gi>/@target falla para note252 y note456
+            (llamadas sin entrada en <gi>back</gi>), y la regla sobre <gi>term</gi>/@corresp falla
+            para 27 llamadas a 25 términos de glosario sin entrada. Ejecutar este Schematron
+            debería reproducir esas mismas cifras — si aparecen más fallas de las documentadas, es
+            señal de una incidencia nueva, no de una regla mal escrita.</desc>
+          <constraint>
+            <sch:ns prefix="tei" uri="http://www.tei-c.org/ns/1.0"/>
+            <sch:pattern id="frutos-apparatus-notes-glossary-facsimile">
+
+              <sch:rule context="tei:variantEncoding">
+                <sch:assert test="@method='other' and @location='external'">
+                  En FrutosDigital, variantEncoding debe declararse como method="other" y
+                  location="external".
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:seg[@type='app']">
+                <sch:assert test="@xml:id">
+                  Todo seg de aparato debe llevar xml:id.
+                </sch:assert>
+                <sch:assert
+                  test="starts-with(@corresp, '#') and exists(//tei:app[@xml:id = substring-after(@corresp, '#')])">
+                  Todo seg de aparato debe apuntar, mediante @corresp, a una entrada app existente.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:app">
+                <sch:assert test="@xml:id">
+                  Toda entrada app debe llevar xml:id.
+                </sch:assert>
+                <sch:assert
+                  test="starts-with(@corresp, '#') and exists(//tei:seg[@xml:id = substring-after(@corresp, '#')])">
+                  Toda entrada app debe devolver, mediante @corresp, el vínculo a un seg existente.
+                </sch:assert>
+                <sch:assert test="tei:lem">
+                  Toda entrada app debe contener un lem.
+                </sch:assert>
+                <sch:assert test="tei:rdg">
+                  Toda entrada app debe contener al menos una lectura rdg.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:rdg[@wit]">
+                <sch:assert
+                  test="every $w in tokenize(normalize-space(@wit), ' ') satisfies exists(//tei:listWit/tei:witness[@xml:id = substring-after($w, '#')])">
+                  Todo identificador consignado en rdg/@wit debe corresponder a un witness
+                  declarado en listWit.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:ref[starts-with(@xml:id, 'n_note')]">
+                <sch:assert test="@n">
+                  Toda llamada de nota debe llevar numeración visible en @n.
+                </sch:assert>
+                <sch:assert
+                  test="starts-with(@target, '#') and exists(//tei:div[@xml:id='notes']//tei:note[@xml:id = substring-after(@target, '#')])">
+                  Toda llamada de nota debe apuntar a una note existente dentro de la división de
+                  notas.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:div[@xml:id='notes']">
+                <sch:assert test="@place='foot'">
+                  La división de notas debe declararse con place="foot".
+                </sch:assert>
+                <sch:assert test="tei:note">
+                  La división de notas debe contener al menos una note.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:div[@xml:id='notes']//tei:note[starts-with(@xml:id, 'note')]">
+                <sch:assert test="@n">
+                  Toda nota explicativa desarrollada debe llevar numeración visible en @n.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:body//tei:term[@corresp]">
+                <sch:assert
+                  test="starts-with(@corresp, '#') and exists(//tei:div[@type='glossary']//tei:term[@xml:id = substring-after(@corresp, '#')])">
+                  Todo término marcado en el cuerpo debe apuntar a una entrada existente del
+                  glosario.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:div[@type='glossary']">
+                <sch:assert test="tei:list[@type='glossary' and @subtype='dialectal']">
+                  La división de glosario debe contener una lista tipificada como glossary y
+                  subtype="dialectal".
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:div[@type='glossary']//tei:item">
+                <sch:assert test="tei:term[@xml:id]">
+                  Toda entrada del glosario debe contener un term con xml:id.
+                </sch:assert>
+                <sch:assert test="tei:gloss">
+                  Toda entrada del glosario debe contener un gloss.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:front//tei:div[@type='tableOfContents']//tei:ref">
+                <sch:assert
+                  test="starts-with(@target, '#') and exists(//tei:div[@xml:id = substring-after(@target, '#')])">
+                  Toda referencia de la tabla de contenido debe apuntar a una división existente
+                  del texto.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:div[@xml:id='apparatus']">
+                <sch:assert test="tei:listApp">
+                  La división del aparato crítico debe contener listApp.
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:pb[@facs]">
+                <sch:assert
+                  test="starts-with(@facs, '#') and exists(//tei:facsimile/tei:graphic[@xml:id = substring-after(@facs, '#')])">
+                  Todo pb con @facs debe apuntar a un graphic existente dentro de algún facsimile.
+                </sch:assert>
+                <sch:assert test="@ed = 'A' or @ed = 'M'">
+                  El pb de facsímil debe declarar @ed como "A" (impreso de 1896) o "M" (manuscrito
+                  autógrafo).
+                </sch:assert>
+              </sch:rule>
+
+              <sch:rule context="tei:facsimile[@corresp]">
+                <sch:assert
+                  test="starts-with(@corresp, '#') and exists(//tei:listWit/tei:witness[@xml:id = substring-after(@corresp, '#')])">
+                  Todo facsimile con @corresp debe apuntar a un witness declarado en listWit.
+                </sch:assert>
+              </sch:rule>
+
+            </sch:pattern>
+          </constraint>
+        </constraintSpec>
+
+      </schemaSpec>
+    </body>
+  </text>
+</TEI>
