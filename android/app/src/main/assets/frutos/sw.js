@@ -2,7 +2,7 @@
 // por .claude/generar-sw.ps1 a partir de los archivos de la ediciÃ³n.
 // Precarga completa y cachÃ© primero: la ediciÃ³n es un texto fijado,
 // no hay nada que traer despuÃ©s ni contra quÃ© revalidar.
-const CACHE_NAME = 'frutos-16fd25a7a819';
+const CACHE_NAME = 'frutos-59be8f340820';
 const PRECACHE = [
   './facsimiles/1896/A_p001.webp',
   './facsimiles/1896/A_p002.webp',
