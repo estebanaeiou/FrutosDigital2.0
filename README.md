@@ -64,7 +64,7 @@ Los siguientes conteos se verificaron comparando el HTML con el XML fuente (ver 
 
 - 30 capítulos, 51 secciones y 2409 párrafos.
 - 803 notas explicativas, 339 entradas de glosario y 71 referencias bibliográficas.
-- 861 entradas del aparato crítico (aparato externo con enlaces bidireccionales entre texto y aparato).
+- 862 entradas del aparato crítico (aparato externo con enlaces bidireccionales entre texto y aparato).
 - 430 facsímiles locales, entre ellos los del impreso de 1896.
 - Colación de los nueve testimonios, en HTML aparte (`colacion.html`).
 

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si usas esta edición, cítala con estos datos."
+type: dataset
+title: "Frutos de mi tierra, de Tomás Carrasquilla: edición crítico-genética digital (FrutosDigital 2.0)"
+version: "2.0"
+date-released: "2026-12-06"
+authors:
+  - family-names: "Hincapié Atehortúa"
+    given-names: "Juan Esteban"
+    orcid: "https://orcid.org/0000-0002-1733-5865"
+    affiliation: "Universidad de Antioquia"
+license: CC-BY-4.0
+url: "https://estebanaeiou.github.io/FrutosDigital2.0/"
+repository-code: "https://github.com/estebanaeiou/FrutosDigital2.0"
+keywords:
+  - "Tomás Carrasquilla"
+  - "edición crítica digital"
+  - "TEI"
+  - "humanidades digitales"

@@ -177,7 +177,10 @@
     if (location.hash.slice(1) === id) reveal(id);
     else location.hash = id;
   }
-  window.addEventListener('hashchange', () => reveal(decodeURIComponent(location.hash.slice(1))));
+  window.addEventListener('hashchange', () => {
+    dialogs.forEach(d => { if (d.open) d.close(); });
+    reveal(decodeURIComponent(location.hash.slice(1)));
+  });
 
   function outerHeight(el) {
     const cs = getComputedStyle(el);
@@ -598,4 +601,23 @@
   if (!reveal(initial, false)) reveal('chap_1', false);
   if (initial !== 'chap_1' && $(initial)) requestAnimationFrame(() => reveal(initial));
   else window.scrollTo(0, 0);
+
+  // Descarga, a pedido del lector, los facsímiles, el XML y la 1.0 (ver sw.js).
+  // En la carcasa de Android todo está ya en el dispositivo y el botón no se muestra.
+  const saveOffline = $('saveOffline');
+  if (saveOffline && 'serviceWorker' in navigator && location.hostname !== 'appassets.androidplatform.net') {
+    const status = $('saveOfflineStatus');
+    saveOffline.hidden = false;
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data === 'precache-full-done') status.textContent = 'La edición completa quedó guardada en este dispositivo.';
+      else if (e.data === 'precache-full-error') status.textContent = 'No se pudo guardar todo. Vuelve a intentarlo con conexión.';
+      else return;
+      saveOffline.disabled = false;
+    });
+    saveOffline.addEventListener('click', () => {
+      saveOffline.disabled = true;
+      status.textContent = 'Guardando facsímiles, XML y la 1.0 (unos 40 MB)…';
+      navigator.serviceWorker.ready.then(reg => reg.active.postMessage('precache-full'));
+    });
+  }
 })();

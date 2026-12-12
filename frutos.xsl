@@ -40,6 +40,7 @@
 <xsl:apply-templates select="//tei:text/tei:body/tei:div"/>
 <section id="facsimile" class="resource-section"><p class="eyebrow">ARCHIVO VISUAL</p><h2>Facsímiles</h2>
 <p>Consulta el impreso de 1896 y las hojas conservadas del manuscrito autógrafo. Selecciona una página para leer el texto junto a su imagen.</p>
+<p class="offline-bar"><button type="button" id="saveOffline" hidden="hidden">Guardar la edición completa para leer sin conexión</button><span id="saveOfflineStatus" role="status"></span></p>
 <h3>Edición de 1896 <span class="witness-tag">A</span></h3><p>Bogotá, Imprenta Oficial. Ejemplar digitalizado por Internet Archive (University of Toronto, 2010).</p>
 <nav class="facs-indice" aria-label="Páginas del impreso"><xsl:for-each select="//tei:facsimile[@xml:id='facs_A']/tei:graphic"><a href="#pb_{@n}" aria-label="Página {@n}"><xsl:value-of select="@n"/></a></xsl:for-each></nav>
 <h3>Manuscrito autógrafo <span class="witness-tag">M</span></h3><p>Quince hojas del capítulo II, «Historia antigua», enlazadas al texto por el párrafo donde comienza cada hoja. El manuscrito se ofrece como capa facsimilar; su transcripción y colación están pendientes y no se incorpora todavía al aparato crítico.</p>
@@ -111,9 +112,11 @@
             <xsl:apply-templates select="tei:pb|tei:p" mode="sinoptic"/>
             <xsl:for-each select="tei:div[@type = 'sec']">
                 <div class="section" id="{@xml:id}">
-                    <h3>
-                        <xsl:value-of select="tei:head[@type = 'level3']"/>
-                    </h3>
+                    <xsl:if test="normalize-space(translate(tei:head[@type = 'level3'], '&#160;', ' '))">
+                        <h3>
+                            <xsl:value-of select="tei:head[@type = 'level3']"/>
+                        </h3>
+                    </xsl:if>
                     <xsl:apply-templates select="tei:pb|tei:p" mode="sinoptic"/>
                 </div>
             </xsl:for-each>
@@ -165,7 +168,7 @@
             </a>
             <span class="app-readings">
                 <xsl:for-each select="tei:rdg">
-                    <span class="app-reading"><b class="app-wit"><xsl:value-of select="@wit"/></b><xsl:text> </xsl:text><xsl:value-of select="."/></span>
+                    <span class="app-reading"><b class="app-wit"><xsl:value-of select="translate(@wit, '#', '')"/></b><xsl:text> </xsl:text><xsl:value-of select="."/></span>
                 </xsl:for-each>
             </span>
         </p>
@@ -181,7 +184,7 @@
             <b><xsl:value-of select="tei:term"/></b>: <xsl:value-of select="tei:gloss"/>
         </p>
     </xsl:template>
-    <xsl:template match="tei:term"><xsl:choose><xsl:when test="@corresp and key('glossaryLower', translate(substring-after(@corresp, '#'),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))"><a href="{@corresp}" class="gloss annotation-link" data-tip="Consultar glosario"><xsl:apply-templates/></a></xsl:when><xsl:otherwise><span><xsl:apply-templates/></span></xsl:otherwise></xsl:choose></xsl:template><xsl:template match="tei:div[@type = 'bibliography']">
+    <xsl:template match="tei:term"><xsl:choose><xsl:when test="@corresp and .//tei:seg[@type = 'app'] and key('glossaryLower', translate(substring-after(@corresp, '#'),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))"><span class="gloss-host"><xsl:apply-templates/></span><a href="{@corresp}" class="gloss gloss-mark annotation-link" aria-label="Consultar glosario" data-tip="Consultar glosario">ᵍ</a></xsl:when><xsl:when test="@corresp and key('glossaryLower', translate(substring-after(@corresp, '#'),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))"><a href="{@corresp}" class="gloss annotation-link" data-tip="Consultar glosario"><xsl:apply-templates/></a></xsl:when><xsl:otherwise><span><xsl:apply-templates/></span></xsl:otherwise></xsl:choose></xsl:template><xsl:template match="tei:div[@type = 'bibliography']">
         <section id="bibliography" class="resource-section">
             <h2>Bibliografía</h2>
             <xsl:apply-templates/>

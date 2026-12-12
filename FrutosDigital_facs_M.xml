@@ -19,6 +19,8 @@
                 <publisher>Universidad de Antioquia</publisher>
                 <pubPlace>Medellín, Colombia</pubPlace>
                 <date when="2025">2025</date>
+                <idno type="URL">https://estebanaeiou.github.io/FrutosDigital2.0/</idno>
+                <idno type="version">2.0</idno>
                 <availability>
                     <licence target="https://creativecommons.org/licenses/by/4.0/">Esta edición se
                         distribuye bajo licencia Creative Commons Atribución 4.0 Internacional (CC
@@ -163,7 +165,9 @@
                 <p>La codificación de las variantes sigue un método híbrido: aparato externo en
                     &lt;back&gt; con marcación explícita de loci mediante &lt;seg type="app"
                     xml:id="..."/&gt; en &lt;body&gt; y enlaces bidireccionales por @corresp entre
-                    cada &lt;seg&gt; y su entrada &lt;app&gt; en &lt;listApp&gt;.</p>
+                    cada &lt;seg&gt; y su entrada &lt;app&gt; en &lt;listApp&gt;. Por eso
+                    &lt;variantEncoding&gt; declara method="other" y location="external", valores
+                    que la personalización del ODD (ODD/FrutosDigital_ODD.xml) legitima.</p>
             </projectDesc>
             <schemaRef url="frutos-digital.rng" type="application/xml"/>
             <appInfo>
@@ -314,6 +318,7 @@
             </abstract>
         </profileDesc>
         <revisionDesc>
+            <change when="2026-12-12" who="#ed-JEHA">Correcciones de la versión 2.0: se restituye el seg de app298 y se renumeran las entradas app298 a app301, que estaban corridas una posición desde la 1.0; se agrega app302 («dinero y que,»); se corrigen ocho lemas que copiaban otra entrada (app2, app80, app723, app742, app750, app752, app799, app803), el @corresp cruzado de app145 y app146 y el de app297; se eliminan las duplicaciones «dentrao dentrao» y «jormal jormal», que ningún testimonio registra; se repone la llamada de la nota 22; siete términos apuntan a su entrada de glosario; los facsímiles dejan de estar anidados y se retira facs_pendiente, que no se usaba.</change>
             <change when="2026-09-05" who="#ed-JEHA">Incorporación del testimonio M (manuscrito autógrafo) como capa facsimilar del capítulo II: quince hojas enlazadas mediante &lt;pb ed="M" facs&gt;, más dos hojas sin ubicar. El testimonio no figura todavía en el aparato: falta transcripción y colación.</change>
             <change when="2026-09-05" who="#ed-JEHA">Incorporación de la capa facsimilar del testimonio A (Bogotá, Imprenta Oficial, 1896): 413 páginas enlazadas mediante &lt;pb facs&gt; con las imágenes del ejemplar digitalizado por Internet Archive (University of Toronto, 2010). La correspondencia se estableció por alineación automática del texto OCR del facsímil con el texto base de la edición, con resolución de lindero de párrafo.</change>
             <change when="2025-04-28" who="#ed-JEHA" resp="#editor"> Añadidas notas editoriales y
@@ -322,7 +327,6 @@
         </revisionDesc>
     </teiHeader>
 
-    <facsimile>
         <facsimile xml:id="facs_A" corresp="#A">
             <graphic xml:id="A_p001" n="1" url="facsimiles/1896/A_p001.webp" mimeType="image/webp" width="861px" height="1275px"/>
             <graphic xml:id="A_p002" n="2" url="facsimiles/1896/A_p002.webp" mimeType="image/webp" width="861px" height="1275px"/>
@@ -757,18 +761,7 @@
             <graphic xml:id="M_s01" n="s01" url="facsimiles/manuscrito/M_s01.webp" mimeType="image/webp" width="1000px" height="1500px"/>
             <graphic xml:id="M_s02" n="s02" url="facsimiles/manuscrito/M_s02.webp" mimeType="image/webp" width="1000px" height="1500px"/>
         </facsimile>
-        <facsimile xml:id="facs_pendiente">
-            <graphic xml:id="P173" url="https://i.imgur.com/qFFuusy.jpg"/>
-            <graphic xml:id="P174" url="https://i.imgur.com/IzmHXRp.jpg"/>
-            <graphic xml:id="P175" url="https://i.imgur.com/K4LOT1U.jpg"/>
-            <graphic xml:id="P176" url="https://i.imgur.com/S2ohPr3.jpg"/>
-            <graphic xml:id="P177" url="https://i.imgur.com/eXAv7pD.jpg"/>
-            <graphic xml:id="P178" url="https://i.imgur.com/0EIOWQs.jpg"/>
-            <graphic xml:id="P179" url="https://i.imgur.com/f00INom.jpg"/>
-            <graphic xml:id="P180" url="https://i.imgur.com/EzIXKr2.jpg"/>
-            <graphic xml:id="P181" url="https://i.imgur.com/SfIP4lO.jpg"/>
-        </facsimile>
-    </facsimile><text xml:lang="es">
+    <text xml:lang="es">
         <front>
             <div type="tableOfContents">
                 <list type="contents">
@@ -817,8 +810,7 @@
                     <p>—¿De dónde?... ¡Vení, negámelo!</p>
                  
                     <pb n="2" facs="#A_p002" ed="A"/>
-                    <p>—¡Mi palabra, hermano, mi palabra!... Yo misma arreglé el cuarto... y <seg type="app" xml:id="a_app9" corresp="#app9">nadie más ha dentrao</seg>
-                        <term corresp="#gls-dentrao">dentrao</term>.</p>
+                    <p>—¡Mi palabra, hermano, mi palabra!... Yo misma arreglé el cuarto... y <seg type="app" xml:id="a_app9" corresp="#app9">nadie más ha <term corresp="#gls-dentrao">dentrao</term></seg>.</p>
                     <p>—Y entonces, <seg type="app" xml:id="a_app10" corresp="#app10"> ¿por qué está
                         </seg> todo <term corresp="#gls-pasao">pasao</term> a cebolla y a
                         cocina?</p>
@@ -879,7 +871,7 @@
                             <seg type="app" xml:id="a_app30" corresp="#app30">—<hi rend="italic">turquesa</hi> que llaman por aquí— </seg> vestida de lanilla verde
                         y con cojines de lo mismo, sobre la cual están los blancos de la cama<ref xml:id="n_note19" n="19" target="#note19">19</ref>, los <seg type="app" xml:id="a_app31" corresp="#app31">almohadones</seg> y el rollo, ahorcado
                         con cintas en las puntas, todo de lino y de <hi rend="italic">letines</hi><ref xml:id="n_note20" n="20" target="#note20">20</ref>,
-                        muy bien puesto y encarradito<ref xml:id="n_note21" n="21" target="#note21">21</ref>, pues <seg type="app" xml:id="a_app32" corresp="#app32">estos</seg> trebejos poco más se usan acá, como no sea para
+                        muy bien puesto y encarradito<ref xml:id="n_note21" n="21" target="#note21">21</ref>, pues <seg type="app" xml:id="a_app32" corresp="#app32">estos</seg> trebejos<ref xml:id="n_note22" n="22" target="#note22">22</ref> poco más se usan acá, como no sea para
                             emperejilar<ref xml:id="n_note23" n="23" target="#note23">23</ref> las
                         camas. Por el lindero del zaguán sigue un escaparate de perchas, muy grande
                         y mejor trabajado; después la puerta y luego el lavabo, que, fuera de lo
@@ -1435,7 +1427,7 @@
                         José, el del dulce, que <term corresp="#gls-pa">pa</term> debo y pago, <seg type="app" xml:id="a_app90" corresp="#app90">¡al tanto habrá!</seg> Pero
                         él no: ¡casi <term corresp="#gls-toitos">toíto</term> lo compra platica en
                         mano, porque sabe que al momentico lo vende a como quiere! ¡Y saca las cosas
-                        tan baratas en esas contratas, que yo me <term corresp="#gls-almiro">almiro</term>!... ¡Es que lo quieren tanto por <term corresp="#gls-jormal">jormal</term> jormal!...</p>
+                        tan baratas en esas contratas, que yo me <term corresp="#gls-almiro">almiro</term>!... ¡Es que lo quieren tanto por <term corresp="#gls-jormal">jormal</term>!...</p>
                     <p>—Sí, comadre; pero mucho que lo quieren.</p>
                     <p>—¡Si le viera aquella tienda, compadre! ¡La tiene como un pesebre! ¿Y qué le
                         parece que él mismo <term corresp="#gls-idio">idió</term> los papeles pa las
@@ -3253,7 +3245,7 @@
                     <p>¡Qué actividad la de esta criatura! Ni aun en sus recreos se estaba ociosa;
                         pero, eso sí, todo era según le venía el capricho, sin fijarse en si la
                         tarea urgía o no, si convenía o dejaba de convenir.</p>
-                    <p>Doña Bárbara, hacendosa como la más y no muy blanda para aflojar sus dineros
+                    <p>Doña Bárbara, hacendosa <seg type="app" xml:id="a_app298" corresp="#app298">como la más</seg> y no muy blanda para aflojar sus dineros
                         a trueque de fantasías, no se resignaba con <seg type="app" xml:id="a_app299" corresp="#app299">los que le sacaban</seg> las
                         modistas, pensando en que Pepa podría ahorrárselos tan fácilmente; ni
                         tampoco convino nunca con «el malvado vicio» que tenía esta de comenzar una
@@ -4348,7 +4340,7 @@
                     <p>Del gran sacramento».</p>
                     <p>—¡Qué cuento de sacramento a <term corresp="#gls-estora"><seg type="app" xml:id="a_app416" corresp="#app416">estora</seg></term>! —grita un
                         borracho— ¡Que viva <term corresp="#gls-no">ño</term>
-                        <term corresp="#gls-Golibar"><seg type="app" xml:id="a_app417" corresp="#app417">Golibar</seg></term>!</p>
+                        <term corresp="#gls-golibar"><seg type="app" xml:id="a_app417" corresp="#app417">Golibar</seg></term>!</p>
                     <p>—¡Que viva! —responde otro.</p>
                     <p>—¡Viva! —aúlla la multitud.</p>
                     <pb n="151" facs="#A_p151" ed="A"/>
@@ -5186,7 +5178,7 @@
                         marido que estaba por <term corresp="#gls-dale">dale</term> gusto a su
                         mujer! y <term corresp="#gls-ai">ai</term> en la comedia salía un comediante
                         ¡muy bonito! que hacía el papel de un novio que <seg type="app" xml:id="a_app468" corresp="#app468">deliraba con la novia</seg>... Pues
-                        hacé de cuenta a Galita: ¡<term corresp="#gls-Disvariando">Disvariando</term> a todo pecho y así de triste! Está loquito perdido
+                        hacé de cuenta a Galita: ¡<term corresp="#gls-disvariando">Disvariando</term> a todo pecho y así de triste! Está loquito perdido
                         por Pepa, la hija de Pacho Escandón... que <term corresp="#gls-nian">nian</term> bonita diz que es. Y eso ha sido que no ha <term corresp="#gls-asomao">largao</term> la Pepa de la boca; <term corresp="#gls-armao">armao</term> de viaje; diciéndole adiós <term corresp="#gls-pa">pa</term> siempre; y que lo mató; y que le perdona.
                         ¡Te aseguro niña, que eso eran los enredos más lastimosos!... Ya se ve: con
                         ese modo de recetas de ahora antes no se puso como debía ponerse: ¡Póngase a
@@ -5407,7 +5399,7 @@
                     <pb n="197" facs="#A_p197" ed="A"/>
                     <p>“Ya lo ve, mijito —le dijo Marucha al levantar la primera sesión— la Virgen
                         le ha <term corresp="#gls-mandao">mandao</term>
-                        <seg type="app" xml:id="a_app487" corresp="#app487">este</seg> mal, <term corresp="#gls-pa">pa</term> volverlo a su Divina <term corresp="#gls-Majesta">Majestá</term> y <term corresp="#gls-pa">pa</term> que deje esa vida de pecadera y esas compañías tan fatales
+                        <seg type="app" xml:id="a_app487" corresp="#app487">este</seg> mal, <term corresp="#gls-pa">pa</term> volverlo a su Divina <term corresp="#gls-majesta">Majestá</term> y <term corresp="#gls-pa">pa</term> que deje esa vida de pecadera y esas compañías tan fatales
                         qué ha tenido... ¡Ya ve lo que son los tales casinos!... Póngase a pensar, a
                         su parecer, cuánto será el platal que le ha cogido el tal chato ¿y <term corresp="#gls-ai">ai</term> no lo dejó tirao con el mal, sin pregúntale
                         siquiera qué tenía?... Ya ve al José Bermúdez... ¡santo onde te pondré,<ref xml:id="n_note478" n="478" target="#note478">478</ref> mientras lo vio
@@ -6369,7 +6361,7 @@
                             endiantrado<ref xml:id="n_note563" n="563" target="#note563">563</ref>
                         mosquito, si acaso salió con los estornudos, se le volvió a colar y mucho
                         más decidor que antes.</p>
-                    <p>«¡Pues no, señor! —proseguía el avechucho— no hay que entregarse así <term corresp="#gls-maiz"><hi rend="italic">máiz</hi></term><hi rend="italic"> </hi><term corresp="#gls-maiz"><hi rend="italic">máiz</hi></term>.
+                    <p>«¡Pues no, señor! —proseguía el avechucho— no hay que entregarse así <term corresp="#gls-maiz"><hi rend="italic">máiz</hi></term> <term corresp="#gls-maiz"><hi rend="italic">máiz</hi></term>.
                         ¿Por qué gracia? Cuando hay <seg type="app" xml:id="a_app551" corresp="#app551">realitos</seg> se puede hacer hasta miel de abeja...
                         La cosa se puede ir manejando con mañita.<ref xml:id="n_note564" n="564" target="#note564">564</ref> ¡Él es tremendo: se le ve!... pero yo
                         tampoco soy de las más bobas... ¡Virgen santa: como no tenga novia...!
@@ -9304,7 +9296,7 @@
                     <p>—Ah ¿por qué?</p>
                     <p>—¿Por qué? ¡Porque están insoportables!... ¡Le aseguro, mi querida, que
                         cuando una vieja se embochincha!...<ref xml:id="n_note734" n="734" target="#note734">734</ref></p>
-                    <p>—¡Jú niña! —murmuró la negra— ¡Ese <term corresp="#gls-guevos">güevo</term>
+                    <p>—¡Jú niña! —murmuró la negra— ¡Ese <term corresp="#gls-guevo">güevo</term>
                         quiere sal!</p>
                     <p>Nieves abría tamaños ojos.</p>
                     <p>—¡Sí! Ya sé lo que me vas a decir: que son cuentos míos, ¿no? —agregó la
@@ -9324,9 +9316,9 @@
                     <pb n="367" facs="#A_p367" ed="A"/>
                     <p>—¡No diga nada niña! —prorrumpió la negra—. ¡Otra cosa es ver los
                         padecimientos de don Agustín y los males que tiene en ese cuerpo! Eso es la
-                            <term corresp="#gls-penalida">penalidá</term> más grande: ¡aquí <term corresp="#gls-onde">onde</term> pegamos ojo en <term corresp="#gls-tua">tuá</term> la noche con <term corresp="#gls-toitas">tuítas</term> las
+                            <term corresp="#gls-penalida">penalidá</term> más grande: ¡aquí <term corresp="#gls-onde">onde</term> pegamos ojo en <term corresp="#gls-tua">tuá</term> la noche con <term corresp="#gls-toita">tuítas</term> las
                             afugias<ref xml:id="n_note735" n="735" target="#note735">735</ref>
-                        <seg type="app" xml:id="a_app765" corresp="#app765">d’el!...</seg> La <term corresp="#gls-probe">probe</term> mi mama, si no <term corresp="#gls-juera">juera</term>
+                        <seg type="app" xml:id="a_app765" corresp="#app765">d’el!...</seg> La <term corresp="#gls-probes">probe</term> mi mama, si no <term corresp="#gls-juera">juera</term>
                         <seg type="app" xml:id="a_app766" corresp="#app766">porque echa</seg> sus
                             tonguitas<ref xml:id="n_note736" n="736" target="#note736">736</ref> de
                         día... mire niña: ¡ni un jumo<ref xml:id="n_note737" n="737" target="#note737">737</ref> se había <term corresp="#gls-tirao">tirao</term> el lendejo<ref xml:id="n_note738" n="738" target="#note738">738</ref> de vieja, con tantísimo trasnocho!... ¡<term corresp="#gls-hastai">Hastai</term> campañas!<ref xml:id="n_note739" n="739" target="#note739">739</ref> ¡Que le cuente la niña Nieves!</p>
@@ -9793,7 +9785,7 @@
                     <p>—Bueno... ¿y el viejo y doña Filomena siempre quedaron bravos?</p>
                     <p>—¿Bravos?... ¡María Madre! ¡<term corresp="#gls-niun">niún</term> jumo se
                         tiran si se llegan a topar! ¡Si vos <seg type="app" xml:id="a_app818" corresp="#app818">li-oyeras</seg> qué lay’e dichos se pasa diciendo
-                            <term corresp="#gls-della">d’ella</term> y el niño Cersa!... ¡Y <term corresp="#gls-toito">toíto</term> delante <term corresp="#gls-desa">d’esa</term> niña <term corresp="#gls-qes">q’és</term>
+                            <term corresp="#gls-della">d’ella</term> y el niño Cersa!... ¡Y <term corresp="#gls-toito">toíto</term> delante <term corresp="#gls-desa">d’esa</term> niña <term corresp="#gls-ques">q’és</term>
                         <term corresp="#gls-linociencia">l’inociencia</term>!... ¡<seg type="app" xml:id="a_app819" corresp="#app819">Si-esu-és</seg> el Patas que lo
                         tiene enjunecido!... ¡Ave María, ole, si no <term corresp="#gls-juera">juera</term>
                         <seg type="app" xml:id="a_app820" corresp="#app820">q’esa</seg> niña es tan
@@ -12919,7 +12911,7 @@
                         <rdg wit="#I"/>
                     </app>
                     <app xml:id="app2" corresp="#a_app2" type="orthographic">
-                        <lem>Por la puerta que comunica el</lem>
+                        <lem>Por la puerta que comunica el cuarto</lem>
                         <rdg wit="#A">POR la puerta que comunica el cuarto</rdg>
                         <rdg wit="#B">POR la puerta que comunica el cuarto</rdg>
                         <rdg wit="#C">Por la puerta que comunica el cuarto</rdg>
@@ -13858,7 +13850,7 @@
                         <rdg wit="#I">Nena,</rdg>
                     </app>
                     <app xml:id="app80" corresp="#a_app80" type="orthographic">
-                        <lem>ríales</lem>
+                        <lem>diecisiete</lem>
                         <rdg wit="#A">diez y siete</rdg>
                         <rdg wit="#B">diez y siete</rdg>
                         <rdg wit="#C">diez y siete</rdg>
@@ -13953,7 +13945,7 @@
                         <rdg wit="#H">apinorala</rdg>
                         <rdg wit="#I">apinorarla</rdg>
                     </app>
-                    <app xml:id="app88" corresp="#a_app88" type="typhographic/semantic">
+                    <app xml:id="app88" corresp="#a_app88" type="typographic/semantic">
                         <lem>«mal de la tierra»</lem>
                         <rdg wit="#A">«mal de la tierra»</rdg>
                         <rdg wit="#B">«mal de la tierra»</rdg>
@@ -14635,7 +14627,7 @@
                         <rdg wit="#H">discreto</rdg>
                         <rdg wit="#I">discreto</rdg>
                     </app>
-                    <app xml:id="app145" corresp="#a_app146" type="morphological">
+                    <app xml:id="app145" corresp="#a_app145" type="morphological">
                         <lem>confesase</lem>
                         <rdg wit="#A">confesase</rdg>
                         <rdg wit="#B">confesase</rdg>
@@ -14647,7 +14639,7 @@
                         <rdg wit="#H">confesase</rdg>
                         <rdg wit="#I">confesarse</rdg>
                     </app>
-                    <app xml:id="app146" corresp="#a_app145" type="pragmatic">
+                    <app xml:id="app146" corresp="#a_app146" type="pragmatic">
                         <lem>ponerme</lem>
                         <rdg wit="#A">ponerme</rdg>
                         <rdg wit="#B">poneme</rdg>
@@ -16469,7 +16461,7 @@
                         <rdg wit="#H">gloscinias</rdg>
                         <rdg wit="#I">gloscinias</rdg>
                     </app>
-                    <app xml:id="app297" corresp="#a_app298" type="orthographic">
+                    <app xml:id="app297" corresp="#a_app297" type="orthographic">
                         <lem>jazmines del Cabo y otras</lem>
                         <rdg wit="#A">jazmines del Cabo, y otras</rdg>
                         <rdg wit="#B">jazmines del Cabo y otras</rdg>
@@ -16481,7 +16473,7 @@
                         <rdg wit="#H">jazmines del Cabo y otras</rdg>
                         <rdg wit="#I">jazmines del Cabo, y otras</rdg>
                     </app>
-                    <app xml:id="app299" corresp="#a_app299" type="morphological">
+                    <app xml:id="app298" corresp="#a_app298" type="morphological">
                         <lem>como la más</lem>
                         <rdg wit="#A">como la más</rdg>
                         <rdg wit="#B">como la más</rdg>
@@ -16493,7 +16485,7 @@
                         <rdg wit="#H">como la más</rdg>
                         <rdg wit="#I">como la más</rdg>
                     </app>
-                    <app xml:id="app300" corresp="#a_app300" type="morphological">
+                    <app xml:id="app299" corresp="#a_app299" type="morphological">
                         <lem>los que le sacaban</lem>
                         <rdg wit="#A">los que le sacaban</rdg>
                         <rdg wit="#B">lo que le sacaban</rdg>
@@ -16505,7 +16497,7 @@
                         <rdg wit="#H">lo que le sacaban</rdg>
                         <rdg wit="#I">los que le sacaban</rdg>
                     </app>
-                    <app xml:id="app301" corresp="#a_app301" type="semantic">
+                    <app xml:id="app300" corresp="#a_app300" type="semantic">
                         <lem>en la clase</lem>
                         <rdg wit="#A">en la clase</rdg>
                         <rdg wit="#B">en la clase</rdg>
@@ -16517,7 +16509,7 @@
                         <rdg wit="#H">en la clase</rdg>
                         <rdg wit="#I">en la clase</rdg>
                     </app>
-                    <app xml:id="app302" corresp="#a_app302" type="morphological">
+                    <app xml:id="app301" corresp="#a_app301" type="morphological">
                         <lem>recibía</lem>
                         <rdg wit="#A">recibía</rdg>
                         <rdg wit="#B">recibía</rdg>
@@ -16528,6 +16520,18 @@
                         <rdg wit="#G">recibía</rdg>
                         <rdg wit="#H">recibían</rdg>
                         <rdg wit="#I">recibía</rdg>
+                    </app>
+                    <app xml:id="app302" corresp="#a_app302" type="orthographic">
+                        <lem>dinero y que,</lem>
+                        <rdg wit="#A">dinero, y que,</rdg>
+                        <rdg wit="#B">dinero y que,</rdg>
+                        <rdg wit="#C">dinero, y que,</rdg>
+                        <rdg wit="#D">dinero, y que,</rdg>
+                        <rdg wit="#E">dinero, y que,</rdg>
+                        <rdg wit="#F">dinero, y que,</rdg>
+                        <rdg wit="#G">dinero, y que,</rdg>
+                        <rdg wit="#H">dinero y que,</rdg>
+                        <rdg wit="#I">dinero, y que,</rdg>
                     </app>
                     <app xml:id="app303" corresp="#a_app303" type="orthographic">
                         <lem>«ponerles el monte»</lem>
@@ -21570,7 +21574,7 @@
                         <rdg wit="#I">q’era</rdg>
                     </app>
                     <app xml:id="app723" corresp="#a_app723" type="orthographic">
-                        <lem>que estuve</lem>
+                        <lem>y’apenitas</lem>
                         <rdg wit="#A">, y’apenitas</rdg>
                         <rdg wit="#B">... y apenitas</rdg>
                         <rdg wit="#C">, y’apenitas</rdg>
@@ -21798,7 +21802,7 @@
                         <rdg wit="#I">di-amarrar no.</rdg>
                     </app>
                     <app xml:id="app742" corresp="#a_app742" type="orthographic">
-                        <lem>li-oyó,</lem>
+                        <lem>q’ellas</lem>
                         <rdg wit="#A">q’ellas</rdg>
                         <rdg wit="#B">qu’ellas</rdg>
                         <rdg wit="#C">q’ellas</rdg>
@@ -21894,7 +21898,7 @@
                         <rdg wit="#I">hastaq’el</rdg>
                     </app>
                     <app xml:id="app750" corresp="#a_app750" type="orthographic">
-                        <lem>li-oyó,</lem>
+                        <lem>nu-esté</lem>
                         <rdg wit="#A">nu-esté</rdg>
                         <rdg wit="#B">nu’esté</rdg>
                         <rdg wit="#C">nu-esté</rdg>
@@ -21918,7 +21922,7 @@
                         <rdg wit="#I">mimo en la pronunciación</rdg>
                     </app>
                     <app xml:id="app752" corresp="#a_app752" type="syntactic">
-                        <lem>li-oyó,</lem>
+                        <lem>tenía de comunicárselo:</lem>
                         <rdg wit="#A">tenía de comunicárselo:</rdg>
                         <rdg wit="#B">tenía que comunicárselo:</rdg>
                         <rdg wit="#C">tenía de comunicárselo:</rdg>
@@ -22482,7 +22486,7 @@
                         <rdg wit="#I">que esa</rdg>
                     </app>
                     <app xml:id="app799" corresp="#a_app799" type="orthographic">
-                        <lem>le hace</lem>
+                        <lem>que ese</lem>
                         <rdg wit="#A">que ese</rdg>
                         <rdg wit="#B">qu’ese</rdg>
                         <rdg wit="#C">que ese</rdg>
@@ -22530,7 +22534,7 @@
                         <rdg wit="#I">le hace</rdg>
                     </app>
                     <app xml:id="app803" corresp="#a_app803" type="pragmatic">
-                        <lem>le hace</lem>
+                        <lem>Arrastrados</lem>
                         <rdg wit="#A">Arrastrados</rdg>
                         <rdg wit="#B">Arrastrados</rdg>
                         <rdg wit="#C">Arrastraos</rdg>

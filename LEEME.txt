@@ -92,7 +92,7 @@ La regeneración usa las herramientas XML de Windows y no descarga software.
 CONSERVACIÓN Y COMPROBACIONES
 Se comparó el HTML con el XML y se verificaron:
 30 capítulos; 51 secciones; 2409 párrafos del texto completos y en orden;
-803 notas; 861 entradas críticas; 339 entradas de glosario;
+803 notas; 862 entradas críticas; 339 entradas de glosario;
 71 referencias bibliográficas; 430 facsímiles locales declarados.
 Se comprobaron las correspondencias de las 15 hojas enlazadas del manuscrito,
 las rutas de las imágenes, la integridad del XML y la regeneración en Windows.
@@ -102,21 +102,23 @@ completa en distintos navegadores o dispositivos.
 Se conserva también M_f03b.webp y el registro procedencia.csv, aunque ya no
 se listan en Sobre esta edición: se quitó la sección "Material pendiente de
 integración" (las nueve referencias externas a imágenes pendientes) de la
-presentación. Siguen en el XML fuente, que no se modificó.
+presentación. En diciembre de 2026 se retiraron también del XML fuente, donde
+no tenían ninguna referencia.
 
 INCIDENCIAS EDITORIALES DEL ORIGINAL
-Las notas note252 y note456 no tienen entrada. Hay 27 llamadas a 25 términos
+Las notas note252 y note456 no tienen entrada. Hay 23 llamadas a 21 términos
 del glosario sin definición en la fuente; desde esta revisión ya no se
 muestran como enlace de glosario en el texto (queda solo la palabra, sin
 marca ni consulta) para no llevar a una entrada inexistente. El XML fuente
 no se modificó: la información sigue toda ahí, solo cambió qué se ofrece
 como enlace en la presentación.
-Se resuelven en la presentación tres referencias con diferencias de
-mayúsculas (Golibar, Disvariando, Majesta) —esas sí muestran su entrada
-normalmente— y los retornos que pueden enlazarse de forma inequívoca con sus
+Las tres referencias con diferencias de mayúsculas (Golibar, Disvariando,
+Majesta) y otras cuatro que apuntaban a una variante de la entrada (güevo,
+probe, tuítas, q'és) se corrigieron en el XML en diciembre de 2026. Se
+resuelven en la presentación los retornos que pueden enlazarse de forma inequívoca con sus
 llamadas. Se conserva la llamada de nota446 en el encabezado del capítulo XI.
-La nota22 y app1 no tienen llamada en el texto fuente; sus entradas se
-mantienen disponibles. El manuscrito M continúa identificado como capa
+La nota 22 recibió su llamada en el XML (tras «trebejos», capítulo I); app1
+sigue sin llamada en el texto fuente y su entrada se mantiene disponible. El manuscrito M continúa identificado como capa
 facsimilar pendiente de transcripción y colación.
 
 CRÉDITOS DE LA FUENTE

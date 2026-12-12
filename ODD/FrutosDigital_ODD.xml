@@ -67,6 +67,11 @@
         repositorio del proyecto, como documentación técnica de continuidad: para que cualquier
         persona que retome este trabajo, con o sin el contexto de una conversación previa, pueda
         entender el esquema de codificación leyendo este archivo.</change>
+      <change when="2026-12-12" who="#ed-JEHA">Se carga el módulo transcr para
+        <gi>facsimile</gi>, se corrige la errata «typhographic/semantic», se retira
+        <val>facs_pendiente</val> de la documentación de <gi>facsimile</gi>, se agregan dos reglas
+        de reciprocidad entre <gi>seg</gi> y <gi>app</gi> y un patrón de avisos que compara cada
+        lema con el texto de su <gi>seg</gi>, y se actualizan las fallas documentadas.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -84,6 +89,7 @@
         <moduleRef key="textcrit"/>
         <moduleRef key="dictionaries"/>
         <moduleRef key="figures"/>
+        <moduleRef key="transcr" include="facsimile"/>
         <moduleRef key="tagdocs"/>
 
         <elementSpec ident="div" mode="change">
@@ -226,7 +232,7 @@
                 </valItem>
                 <valItem ident="orthographic/typographic"/>
                 <valItem ident="pragmatic/orthographic"/>
-                <valItem ident="typhographic/semantic"/>
+                <valItem ident="typographic/semantic"/>
                 <valItem ident="orthographic/morphological"/>
                 <valItem ident="orthographic/syntactic"/>
                 <valItem ident="orthographic/pragmatic"/>
@@ -315,16 +321,15 @@
         </elementSpec>
 
         <elementSpec ident="facsimile" mode="change">
-          <desc>Agrupa las imágenes de un testimonio digitalizado. El proyecto declara tres:
-            <val>facs_A</val> (impreso de 1896, 430 páginas), <val>facs_M</val> (manuscrito
-            autógrafo, quince hojas del capítulo II más dos sin ubicar) y <val>facs_pendiente</val>
-            (referencias a imágenes externas, sin <gi>graphic</gi> propio y sin @corresp — su
-            consulta requiere conexión y no se ofrecen empaquetadas con la edición).</desc>
+          <desc>Agrupa las imágenes de un testimonio digitalizado. El proyecto declara dos, como
+            hermanos entre <gi>teiHeader</gi> y <gi>text</gi>: <val>facs_A</val> (impreso de 1896,
+            413 páginas) y <val>facs_M</val> (manuscrito autógrafo, quince hojas del capítulo II
+            más dos sin ubicar). El elemento pertenece al módulo transcr, que el esquema carga
+            solo para él.</desc>
           <attList>
             <attDef ident="corresp" mode="change" usage="opt">
               <desc>Apunta al <gi>witness</gi> en <gi>listWit</gi> que representa este
-                testimonio digitalizado (<val>#A</val>, <val>#M</val>). Ausente en
-                <val>facs_pendiente</val>, que no corresponde a un testimonio cotejado.</desc>
+                testimonio digitalizado (<val>#A</val>, <val>#M</val>).</desc>
             </attDef>
           </attList>
         </elementSpec>
@@ -377,13 +382,17 @@
         <constraintSpec ident="frutos_integridad_global" scheme="schematron">
           <desc>Reglas de integridad referencial para aparato, notas, glosario, tabla de contenido,
             testigos y facsímiles. Cada regla fue contrastada contra la instancia real del
-            proyecto, no supuesta de memoria. Dos reglas fallan hoy a propósito, porque documentan
-            incidencias reales del original ya catalogadas en LEEME.txt y que la edición no
-            corrige en la fuente: la regla sobre <gi>ref</gi>/@target falla para note252 y note456
-            (llamadas sin entrada en <gi>back</gi>), y la regla sobre <gi>term</gi>/@corresp falla
-            para 27 llamadas a 25 términos de glosario sin entrada. Ejecutar este Schematron
-            debería reproducir esas mismas cifras — si aparecen más fallas de las documentadas, es
-            señal de una incidencia nueva, no de una regla mal escrita.</desc>
+            proyecto, no supuesta de memoria. Tres reglas fallan hoy a propósito, porque documentan
+            incidencias reales del original que la edición todavía no corrige en la fuente: la
+            regla sobre <gi>ref</gi>/@target falla para note252 y note456 (llamadas sin entrada en
+            <gi>back</gi>); la regla sobre <gi>term</gi>/@corresp falla para 23 llamadas a 21
+            términos de glosario sin entrada; y la regla sobre <gi>app</gi>/@corresp falla para
+            app1, que registra la caja de «Capítulo» y no tiene <gi>seg</gi> en el texto. Ejecutar
+            este Schematron debería reproducir esas mismas cifras: si aparecen más fallas de las
+            documentadas, es señal de una incidencia nueva, no de una regla mal escrita. El patrón
+            <ident>frutos-lemas</ident> no da errores sino avisos: señala las entradas cuyo
+            <gi>lem</gi> no coincide con el texto de su <gi>seg</gi>, en su mayoría diferencias de
+            tildes, puntuación y apóstrofo pendientes de normalizar.</desc>
           <constraint>
             <sch:ns prefix="tei" uri="http://www.tei-c.org/ns/1.0"/>
             <sch:pattern id="frutos-apparatus-notes-glossary-facsimile">
@@ -403,6 +412,11 @@
                   test="starts-with(@corresp, '#') and exists(//tei:app[@xml:id = substring-after(@corresp, '#')])">
                   Todo seg de aparato debe apuntar, mediante @corresp, a una entrada app existente.
                 </sch:assert>
+                <sch:assert
+                  test="//tei:app[@xml:id = substring-after(current()/@corresp, '#')]/@corresp = concat('#', @xml:id)">
+                  El seg <sch:value-of select="@xml:id"/> apunta a una entrada app que no le
+                  devuelve la referencia.
+                </sch:assert>
               </sch:rule>
 
               <sch:rule context="tei:app">
@@ -412,6 +426,11 @@
                 <sch:assert
                   test="starts-with(@corresp, '#') and exists(//tei:seg[@xml:id = substring-after(@corresp, '#')])">
                   Toda entrada app debe devolver, mediante @corresp, el vínculo a un seg existente.
+                </sch:assert>
+                <sch:assert
+                  test="not(exists(//tei:seg[@xml:id = substring-after(current()/@corresp, '#')])) or //tei:seg[@xml:id = substring-after(current()/@corresp, '#')]/@corresp = concat('#', @xml:id)">
+                  La entrada <sch:value-of select="@xml:id"/> apunta a un seg que no le devuelve
+                  la referencia.
                 </sch:assert>
                 <sch:assert test="tei:lem">
                   Toda entrada app debe contener un lem.
@@ -511,6 +530,16 @@
                 </sch:assert>
               </sch:rule>
 
+            </sch:pattern>
+            <sch:pattern id="frutos-lemas">
+              <sch:rule context="tei:app[@corresp]">
+                <sch:let name="seg"
+                  value="//tei:seg[@xml:id = substring-after(current()/@corresp, '#')]"/>
+                <sch:report role="warning"
+                  test="exists($seg) and normalize-unicode(normalize-space(string-join(tei:lem//text(), ''))) ne normalize-unicode(normalize-space(string-join($seg//text()[not(ancestor::tei:ref)], '')))">
+                  El lema de <sch:value-of select="@xml:id"/> no coincide con el texto de su seg.
+                </sch:report>
+              </sch:rule>
             </sch:pattern>
           </constraint>
         </constraintSpec>

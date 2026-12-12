@@ -1,9 +1,32 @@
-// Service worker de Frutos de mi tierra. Generado automÃ¡ticamente
-// por .claude/generar-sw.ps1 a partir de los archivos de la ediciÃ³n.
-// Precarga completa y cachÃ© primero: la ediciÃ³n es un texto fijado,
-// no hay nada que traer despuÃ©s ni contra quÃ© revalidar.
-const CACHE_NAME = 'frutos-59be8f340820';
-const PRECACHE = [
+// Service worker de Frutos de mi tierra.
+// Precarga en dos niveles. CORE es el armazón de lectura (HTML, CSS, JS,
+// tipografías e íconos) y se guarda al instalar. FULL son los facsímiles, el
+// XML y la 1.0: se guardan cuando el lector pulsa «Guardar la edición completa»
+// en la sección Facsímiles, que envía el mensaje 'precache-full'. Lo demás se
+// guarda a medida que se consulta.
+// La huella de CACHE_NAME la recalcula Actualizar-SW.ps1 a partir de frutos.css,
+// frutos.js e index.html. Los facsímiles van en una caché aparte que sobrevive
+// a los cambios de versión, porque no cambian entre versiones.
+const CACHE_NAME = 'frutos-9533b4059705';
+const FACS_CACHE = 'frutos-facsimiles';
+const CORE = [
+  './fonts/EBGaramond-Bold.woff2',
+  './fonts/EBGaramond-Italic.woff2',
+  './fonts/EBGaramond-Regular.woff2',
+  './frutos.css',
+  './frutos.js',
+  './icono/apple-180.png',
+  './icono/icon-192.png',
+  './icono/logo.png',
+  './icono/icon-512.png',
+  './icono/maskable-512.png',
+  './index.html',
+  './manifest.webmanifest'
+];
+const FULL = [
+  './v1/index.html',
+  './v1/frutos.css',
+  './FrutosDigital_facs_M.xml',
   './facsimiles/1896/A_p001.webp',
   './facsimiles/1896/A_p002.webp',
   './facsimiles/1896/A_p003.webp',
@@ -435,34 +458,17 @@ const PRECACHE = [
   './facsimiles/manuscrito/M_f15.webp',
   './facsimiles/manuscrito/M_s01.webp',
   './facsimiles/manuscrito/M_s02.webp',
-  './facsimiles/manuscrito/procedencia.csv',
-  './fonts/EBGaramond-Bold.woff2',
-  './fonts/EBGaramond-Italic.woff2',
-  './fonts/EBGaramond-Regular.woff2',
-  './frutos.css',
-  './v1/index.html',
-  './v1/frutos.css',
-  './frutos.js',
-  './FrutosDigital_facs_M.xml',
-  './icono/apple-180.png',
-  './icono/icon-192.png',
-  './icono/logo.png',
-  './icono/icon-512.png',
-  './icono/maskable-512.png',
-  './index.html',
-  './manifest.webmanifest'
+  './facsimiles/manuscrito/procedencia.csv'
 ];
+
+const isFacs = url => new URL(url, self.location).pathname.includes('/facsimiles/');
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => Promise.all(PRECACHE.map(url => {
-        // Los archivos de la edición se piden siempre al servidor (cache:'reload'):
-        // así la versión nueva no hereda un CSS/JS/HTML viejo de la caché HTTP.
-        // Los facsímiles no cambian entre versiones y pueden venir de la caché.
-        const fresh = !url.startsWith('./facsimiles/');
-        return cache.add(fresh ? new Request(url, { cache: 'reload' }) : url);
-      })))
+      // Los archivos de la edición se piden siempre al servidor (cache:'reload'):
+      // así la versión nueva no hereda un CSS/JS/HTML viejo de la caché HTTP.
+      .then(cache => cache.addAll(CORE.map(url => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -470,14 +476,34 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME && k !== FACS_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', event => {
+  if (event.data !== 'precache-full') return;
+  const reply = msg => event.source && event.source.postMessage(msg);
+  event.waitUntil(
+    Promise.all([caches.open(CACHE_NAME), caches.open(FACS_CACHE)])
+      .then(([cache, facsCache]) => Promise.all(FULL.map(url =>
+        (isFacs(url) ? facsCache : cache).match(url).then(hit => hit ||
+          (isFacs(url) ? facsCache.add(url) : cache.add(new Request(url, { cache: 'reload' })))))))
+      .then(() => reply('precache-full-done'), () => reply('precache-full-error'))
   );
 });
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request))
+    caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+      const url = new URL(event.request.url);
+      // La colación pesa casi 20 MB y se consulta en línea: no se guarda.
+      if (response.ok && url.origin === self.location.origin && !url.pathname.endsWith('/colacion.html')) {
+        const copy = response.clone();
+        caches.open(isFacs(url.href) ? FACS_CACHE : CACHE_NAME).then(cache => cache.put(event.request, copy));
+      }
+      return response;
+    }))
   );
 });
